@@ -1,0 +1,3 @@
+lagu-1.mp3: Monokrom (Tulus)
+lagu-2.mp3: Teman Hidup (Tulus)
+Kedua file tersedia untuk pemutaran lokal.

@@ -1,0 +1,2753 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A Magical Birthday — Our Little Love Story ♡</title>
+
+    <!-- Google Fonts: Romantic Script, Elegant Serif & Soft Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN for Responsive Utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ==========================================================================
+       FILE: css/style.css
+       Desain Visual, Palet Warna Romantis, Animasi Kustom, dan Responsivitas
+       ========================================================================== -->
+    <style>
+      :root {
+        --blush-pink: #f8bbd0;
+        --soft-rose: #f48fb1;
+        --cream-white: #fff8f0;
+        --lavender: #dcc6f5;
+        --pastel-peach: #ffd6c9;
+        --champagne-gold: #d8b878;
+        --deep-rose: #a84f73;
+        --text-dark: #4a2535;
+        --text-muted: #7d5264;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+        background-color: var(--cream-white);
+        color: var(--text-dark);
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      .font-script {
+        font-family: "Dancing Script", cursive;
+      }
+
+      .font-serif-romantic {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      /* Ambient Romantic Gradient Backgrounds */
+      .bg-dreamy-intro {
+        background: radial-gradient(circle at 20% 20%, #ffe8f0 0%, #fff8f0 45%, #f7e8ff 100%);
+      }
+
+      .bg-dreamy-main {
+        background: linear-gradient(180deg, #fff8f0 0%, #fff0f5 28%, #fdf6ff 55%, #fff5ee 80%, #fff8f0 100%);
+      }
+
+      /* Glassmorphism Romantic Card */
+      .romantic-card {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(244, 143, 177, 0.32);
+        box-shadow:
+          0 18px 40px -12px rgba(168, 79, 115, 0.14),
+          0 4px 16px rgba(248, 187, 208, 0.25);
+      }
+
+      /* Soft Floating & Pulse Animations */
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.18);
+        }
+        30% {
+          transform: scale(0.96);
+        }
+        45% {
+          transform: scale(1.12);
+        }
+      }
+
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(2deg);
+        }
+      }
+
+      @keyframes floatBalloon {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(-2deg);
+        }
+        50% {
+          transform: translateY(-16px) rotate(3deg);
+        }
+      }
+
+      @keyframes swayWind {
+        0%,
+        100% {
+          transform: rotate(-2.5deg);
+        }
+        50% {
+          transform: rotate(3deg);
+        }
+      }
+
+      @keyframes giftIdle {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-7px) rotate(-1.5deg);
+        }
+        75% {
+          transform: translateY(-4px) rotate(1.5deg);
+        }
+      }
+
+      @keyframes giftShake {
+        0%,
+        100% {
+          transform: translateX(0) rotate(0deg);
+        }
+        20% {
+          transform: translateX(-8px) rotate(-4deg);
+        }
+        40% {
+          transform: translateX(8px) rotate(4deg);
+        }
+        60% {
+          transform: translateX(-6px) rotate(-3deg);
+        }
+        80% {
+          transform: translateX(6px) rotate(3deg);
+        }
+      }
+
+      @keyframes pinErrorShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-10px);
+        }
+        40%,
+        80% {
+          transform: translateX(10px);
+        }
+      }
+
+      @keyframes candleFlicker {
+        0%,
+        100% {
+          transform: scale(1) rotate(-1deg);
+          opacity: 0.95;
+        }
+        25% {
+          transform: scale(1.06, 0.96) rotate(2deg);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(0.95, 1.08) rotate(-2deg);
+          opacity: 0.9;
+        }
+        75% {
+          transform: scale(1.04, 0.98) rotate(1deg);
+          opacity: 1;
+        }
+      }
+
+      @keyframes smokeRise {
+        0% {
+          opacity: 0.8;
+          transform: translateY(0) scale(0.6);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-38px) scale(1.8);
+        }
+      }
+
+      @keyframes sparkleTwinkle {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.75) rotate(0deg);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2) rotate(45deg);
+        }
+      }
+
+      @keyframes vinylSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .animate-heartbeat {
+        animation: heartbeat 1.8s infinite ease-in-out;
+      }
+
+      .animate-float {
+        animation: floatSlow 4.5s infinite ease-in-out;
+      }
+
+      .animate-balloon {
+        animation: floatBalloon 5.5s infinite ease-in-out;
+      }
+
+      .animate-gift-idle {
+        animation: giftIdle 3.2s infinite ease-in-out;
+      }
+
+      .animate-gift-shake {
+        animation: giftShake 0.55s ease-in-out;
+      }
+
+      .animate-pin-shake {
+        animation: pinErrorShake 0.45s ease-in-out;
+      }
+
+      .animate-candle-flame {
+        animation: candleFlicker 1.2s infinite ease-in-out;
+        transform-origin: bottom center;
+      }
+
+      .animate-smoke {
+        animation: smokeRise 1.6s ease-out forwards;
+      }
+
+      .animate-twinkle {
+        animation: sparkleTwinkle 2.6s infinite ease-in-out;
+      }
+
+      .spin-slow {
+        animation: vinylSpin 14s linear infinite;
+        animation-play-state: paused;
+      }
+
+      .spin-slow.playing {
+        animation-play-state: running;
+      }
+
+      /* Interactive Gift Box Lid & Ribbon Transitions */
+      .gift-lid {
+        transition:
+          transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.7s ease;
+        transform-origin: center bottom;
+      }
+
+      .gift-opened .gift-lid {
+        transform: translateY(-115px) rotate(-14deg) scale(1.05);
+        opacity: 0;
+      }
+
+      .gift-ribbon-v,
+      .gift-ribbon-h {
+        transition:
+          transform 0.65s ease,
+          opacity 0.55s ease;
+      }
+
+      .gift-opened .gift-ribbon-v {
+        transform: scaleY(0.1) translateY(-60px);
+        opacity: 0;
+      }
+
+      .gift-opened .gift-ribbon-h {
+        transform: scaleX(1.35) translateY(-40px);
+        opacity: 0;
+      }
+
+      .gift-glow {
+        transition:
+          opacity 0.8s ease,
+          transform 0.9s ease;
+      }
+
+      .gift-opened .gift-glow {
+        opacity: 1;
+        transform: scale(2.4);
+      }
+
+      /* Love Letter Envelope & Paper */
+      .envelope-flap {
+        transform-origin: top center;
+        transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .envelope-open .envelope-flap {
+        transform: rotateX(180deg);
+      }
+
+      .letter-paper {
+        background: linear-gradient(180deg, #fffdf9 0%, #fff7eb 100%);
+        box-shadow:
+          0 20px 45px rgba(138, 65, 93, 0.16),
+          inset 0 0 30px rgba(216, 184, 120, 0.14);
+        border: 1px solid rgba(216, 184, 120, 0.45);
+        position: relative;
+      }
+
+      .letter-paper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(244, 143, 177, 0.16) 31px, rgba(244, 143, 177, 0.16) 32px);
+        pointer-events: none;
+        border-radius: inherit;
+      }
+
+      /* Flower Stems Swaying */
+      .flower-stem-group {
+        transform-origin: bottom center;
+        animation: swayWind 4.2s infinite ease-in-out;
+        cursor: pointer;
+        transition:
+          filter 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .flower-stem-group:nth-child(2) {
+        animation-delay: -0.8s;
+        animation-duration: 4.6s;
+      }
+      .flower-stem-group:nth-child(3) {
+        animation-delay: -1.6s;
+        animation-duration: 3.9s;
+      }
+      .flower-stem-group:nth-child(4) {
+        animation-delay: -2.3s;
+        animation-duration: 4.8s;
+      }
+      .flower-stem-group:nth-child(5) {
+        animation-delay: -3.1s;
+        animation-duration: 4.1s;
+      }
+
+      .flower-stem-group:hover,
+      .flower-stem-group:focus {
+        filter: drop-shadow(0 6px 12px rgba(168, 79, 115, 0.35));
+      }
+
+      .flower-pop {
+        animation: heartbeat 0.6s ease;
+      }
+
+      /* Polaroid 3D Flip Card */
+      .polaroid-perspective {
+        perspective: 1100px;
+      }
+
+      .polaroid-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+        transform-style: preserve-3d;
+      }
+
+      .polaroid-card.is-flipped .polaroid-inner {
+        transform: rotateY(180deg);
+      }
+
+      .polaroid-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 14px;
+      }
+
+      .polaroid-back {
+        transform: rotateY(180deg);
+      }
+
+      /* Washi Tape Decoration */
+      .washi-tape {
+        width: 86px;
+        height: 24px;
+        background: rgba(248, 187, 208, 0.65);
+        border-left: 2px dashed rgba(255, 255, 255, 0.8);
+        border-right: 2px dashed rgba(255, 255, 255, 0.8);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      }
+
+      /* Scroll Reveal Animations */
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Audio Visualizer Bars */
+      @keyframes eqBar {
+        0%,
+        100% {
+          height: 5px;
+        }
+        50% {
+          height: 22px;
+        }
+      }
+
+      .eq-bar {
+        width: 4px;
+        height: 5px;
+        border-radius: 99px;
+        background: var(--deep-rose);
+        transition: height 0.2s ease;
+      }
+
+      .is-playing .eq-bar {
+        animation: eqBar 0.75s infinite ease-in-out;
+      }
+
+      .is-playing .eq-bar:nth-child(2) {
+        animation-delay: 0.15s;
+        animation-duration: 0.6s;
+      }
+      .is-playing .eq-bar:nth-child(3) {
+        animation-delay: 0.3s;
+        animation-duration: 0.85s;
+      }
+      .is-playing .eq-bar:nth-child(4) {
+        animation-delay: 0.1s;
+        animation-duration: 0.65s;
+      }
+      .is-playing .eq-bar:nth-child(5) {
+        animation-delay: 0.25s;
+        animation-duration: 0.78s;
+      }
+
+      /* Custom Range Slider */
+      input[type="range"].romantic-range {
+        -webkit-appearance: none;
+        appearance: none;
+        background: rgba(244, 143, 177, 0.3);
+        height: 6px;
+        border-radius: 999px;
+        outline: none;
+      }
+
+      input[type="range"].romantic-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--deep-rose);
+        border: 2px solid #fff;
+        box-shadow: 0 2px 6px rgba(168, 79, 115, 0.4);
+        cursor: pointer;
+      }
+
+      /* Reduced Motion Support */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="selection:bg-pink-200 selection:text-pink-900">
+    <!-- ==========================================================================
+       GLOBAL PARTICLE & CONFETTI CANVAS
+       Digunakan untuk kelopak bunga, confetti dua sudut atas, & efek partikel
+       ========================================================================== -->
+    <canvas id="celebration-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- ==========================================================================
+       FLOATING AMBIENT CONTROLS (Musik Latar & Tombol Ulangi Kejutan)
+       ========================================================================== -->
+    <div id="floating-controls" class="fixed top-4 right-4 z-40 hidden items-center gap-2">
+      <button
+        id="btn-replay-intro"
+        type="button"
+        class="romantic-card px-3 py-2 rounded-full text-xs font-medium text-[#A84F73] hover:bg-pink-50 active:scale-95 transition flex items-center gap-1.5 shadow-sm"
+        title="Putar ulang kejutan dari awal"
+      >
+        <span>✨ Ulangi Kejutan</span>
+      </button>
+      <button
+        id="btn-quick-mute"
+        type="button"
+        aria-label="Toggle Musik"
+        class="romantic-card w-10 h-10 rounded-full flex items-center justify-center text-[#A84F73] hover:bg-pink-50 active:scale-95 transition shadow-sm"
+        title="Nyalakan / Matikan Musik"
+      >
+        <span id="quick-mute-icon" class="text-base">🎵</span>
+      </button>
+    </div>
+
+    <!-- ==========================================================================
+       INITIAL EXPERIENCE — ANIMATED LOADING SCREEN
+       ========================================================================== -->
+    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 bg-dreamy-intro transition-opacity duration-700">
+      <div class="relative flex items-center justify-center mb-6">
+        <!-- Sparkles around heart -->
+        <span class="absolute -top-4 -left-6 text-xl animate-twinkle">✨</span>
+        <span class="absolute -top-2 -right-7 text-lg animate-twinkle" style="animation-delay: 0.8s">🌸</span>
+        <span class="absolute -bottom-3 -left-5 text-base animate-twinkle" style="animation-delay: 1.3s">💫</span>
+        <span class="absolute -bottom-4 -right-6 text-xl animate-twinkle" style="animation-delay: 0.4s">✨</span>
+
+        <!-- Beating Heart SVG -->
+        <div class="w-24 h-24 rounded-full bg-white/80 shadow-lg flex items-center justify-center border border-pink-200 animate-heartbeat">
+          <svg class="w-12 h-12 text-[#A84F73]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+      </div>
+
+      <p id="loading-text" class="font-serif-romantic italic text-xl sm:text-2xl text-center text-[#4A2535] max-w-xs mb-5">"Sebentar ya, sayang... Ada sesuatu yang spesial buat kamu ♡"</p>
+
+      <!-- Progress Bar -->
+      <div class="w-64 max-w-full h-2.5 bg-white/80 rounded-full overflow-hidden p-0.5 border border-pink-200 shadow-inner">
+        <div id="loading-bar" class="h-full bg-gradient-to-r from-[#F48FB1] via-[#A84F73] to-[#D8B878] rounded-full transition-all duration-150" style="width: 0%"></div>
+      </div>
+      <span id="loading-percent" class="mt-2 text-xs font-semibold tracking-wider text-[#7D5264]">0%</span>
+    </div>
+
+    <!-- ==========================================================================
+       OPENING SEQUENCE WRAPPER (SECTIONS 1 – 3)
+       ========================================================================== -->
+    <div id="opening-flow" class="min-h-screen w-full bg-dreamy-intro relative overflow-hidden flex items-center justify-center py-10 px-4">
+      <!-- Decorative Floating Ambient Ornaments -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <span class="absolute top-10 left-[8%] text-2xl opacity-60 animate-float">🌸</span>
+        <span class="absolute top-24 right-[10%] text-xl opacity-70 animate-twinkle">✨</span>
+        <span class="absolute bottom-16 left-[12%] text-xl opacity-60 animate-twinkle" style="animation-delay: 1s">💗</span>
+        <span class="absolute bottom-24 right-[8%] text-2xl opacity-60 animate-float" style="animation-delay: 1.5s">🌷</span>
+      </div>
+
+      <!-- ========================================================================
+         SECTION 1 — BIRTHDAY COUNTDOWN
+         ======================================================================== -->
+      <section id="section-countdown" class="w-full max-w-lg mx-auto z-10 transition-all duration-500">
+        <div class="romantic-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100/80 text-[#A84F73] text-xs font-semibold mb-4">
+            <span>✨</span>
+            <span id="countdown-badge">Menuju Hari Spesialmu</span>
+            <span>✨</span>
+          </div>
+
+          <h1 class="font-script text-4xl sm:text-5xl text-[#A84F73] leading-tight mb-2">Counting Down to You</h1>
+          <p id="countdown-subtitle" class="text-sm sm:text-base text-[#7D5264] mb-6">Setiap detik membawa kita semakin dekat ke hari spesialmu, <span class="font-semibold text-[#A84F73] js-nickname">Sayang</span>.</p>
+
+          <!-- 4 Elegant Countdown Cards -->
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 mb-6" role="timer" aria-live="polite">
+            <div class="bg-white/90 border border-pink-200/80 rounded-2xl py-3.5 px-2 shadow-sm">
+              <div id="cd-days" class="font-serif-romantic font-bold text-3xl sm:text-4xl text-[#A84F73] transition-transform duration-300">00</div>
+              <div class="text-[11px] sm:text-xs font-medium text-[#7D5264] uppercase tracking-wider mt-1">Hari</div>
+            </div>
+            <div class="bg-white/90 border border-pink-200/80 rounded-2xl py-3.5 px-2 shadow-sm">
+              <div id="cd-hours" class="font-serif-romantic font-bold text-3xl sm:text-4xl text-[#A84F73] transition-transform duration-300">00</div>
+              <div class="text-[11px] sm:text-xs font-medium text-[#7D5264] uppercase tracking-wider mt-1">Jam</div>
+            </div>
+            <div class="bg-white/90 border border-pink-200/80 rounded-2xl py-3.5 px-2 shadow-sm">
+              <div id="cd-minutes" class="font-serif-romantic font-bold text-3xl sm:text-4xl text-[#A84F73] transition-transform duration-300">00</div>
+              <div class="text-[11px] sm:text-xs font-medium text-[#7D5264] uppercase tracking-wider mt-1">Menit</div>
+            </div>
+            <div class="bg-white/90 border border-pink-200/80 rounded-2xl py-3.5 px-2 shadow-sm">
+              <div id="cd-seconds" class="font-serif-romantic font-bold text-3xl sm:text-4xl text-[#A84F73] transition-transform duration-300">00</div>
+              <div class="text-[11px] sm:text-xs font-medium text-[#7D5264] uppercase tracking-wider mt-1">Detik</div>
+            </div>
+          </div>
+
+          <!-- Romantic Status Message -->
+          <div id="countdown-status-box" class="bg-pink-50/90 border border-pink-200/60 rounded-2xl p-3.5 mb-6 text-xs sm:text-sm text-[#6E3B4F]">
+            <p id="countdown-message">Hari ulang tahunmu sudah tiba! Seluruh doa terbaik dan kejutan kecil ini sudah siap untuk kamu buka ♡</p>
+          </div>
+
+          <!-- Action Button -->
+          <button
+            id="btn-to-pin"
+            type="button"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#F48FB1] to-[#A84F73] text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-300/50 hover:opacity-95 active:scale-[0.98] transition flex items-center justify-center gap-2"
+          >
+            <span>Ada Kejutan Buat Kamu ♡</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 2 — SECRET PIN UNLOCK
+         ======================================================================== -->
+      <section id="section-pin" class="w-full max-w-md mx-auto z-10 hidden transition-all duration-500">
+        <div id="pin-card" class="romantic-card rounded-3xl p-6 sm:p-8 text-center">
+          <!-- Heart Padlock SVG -->
+          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-pink-100/90 border border-pink-200 flex items-center justify-center text-[#A84F73] shadow-inner">
+            <svg id="padlock-svg" class="w-9 h-9 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path id="padlock-shackle" class="transition-all duration-500" stroke-linecap="round" d="M8 10V7a4 4 0 1 1 8 0v3" />
+              <path fill="#F48FB1" stroke="#A84F73" d="M12 21.5c-4.2-3.1-7-5.8-7-9.2 0-2.1 1.6-3.3 3.5-3.3 1.3 0 2.6.6 3.5 1.6.9-1 2.2-1.6 3.5-1.6 1.9 0 3.5 1.2 3.5 3.3 0 3.4-2.8 6.1-7 9.2z" />
+            </svg>
+          </div>
+
+          <h2 class="font-script text-3xl sm:text-4xl text-[#A84F73] mb-1">Cuma Kamu yang Bisa Buka Hati Ini ♡</h2>
+          <p id="pin-hint" class="text-xs sm:text-sm text-[#7D5264] mb-5">Petunjuk manis: Coba masukkan kode spesial <span class="font-semibold text-[#A84F73]" id="pin-hint-text">1402</span> ✨</p>
+
+          <!-- 4 PIN Indicator Dots -->
+          <div class="flex items-center justify-center gap-3.5 my-5" aria-label="Indikator PIN">
+            <div class="pin-dot w-4 h-4 rounded-full border-2 border-[#A84F73] bg-white transition-all duration-200"></div>
+            <div class="pin-dot w-4 h-4 rounded-full border-2 border-[#A84F73] bg-white transition-all duration-200"></div>
+            <div class="pin-dot w-4 h-4 rounded-full border-2 border-[#A84F73] bg-white transition-all duration-200"></div>
+            <div class="pin-dot w-4 h-4 rounded-full border-2 border-[#A84F73] bg-white transition-all duration-200"></div>
+          </div>
+
+          <!-- Feedback message -->
+          <p id="pin-feedback" class="min-h-[20px] text-xs font-medium text-[#A84F73] mb-4" aria-live="polite"></p>
+
+          <!-- Keypad 0-9 -->
+          <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+            <button type="button" data-key="1" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">1</button>
+            <button type="button" data-key="2" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">2</button>
+            <button type="button" data-key="3" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">3</button>
+            <button type="button" data-key="4" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">4</button>
+            <button type="button" data-key="5" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">5</button>
+            <button type="button" data-key="6" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">6</button>
+            <button type="button" data-key="7" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">7</button>
+            <button type="button" data-key="8" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">8</button>
+            <button type="button" data-key="9" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">9</button>
+            <button type="button" id="pin-clear" class="h-13 py-3 rounded-2xl bg-pink-50/90 hover:bg-pink-100 active:scale-90 border border-pink-200/80 font-medium text-xs text-[#A84F73] shadow-sm transition">Ulang</button>
+            <button type="button" data-key="0" class="pin-key h-13 py-3 rounded-2xl bg-white/90 hover:bg-pink-50 active:scale-90 border border-pink-200/80 font-semibold text-lg text-[#4A2535] shadow-sm transition">0</button>
+            <button
+              type="button"
+              id="pin-backspace"
+              aria-label="Hapus satu angka"
+              class="h-13 py-3 rounded-2xl bg-pink-50/90 hover:bg-pink-100 active:scale-90 border border-pink-200/80 font-semibold text-base text-[#A84F73] shadow-sm transition"
+            >
+              ⌫
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 3 — INTERACTIVE GIFT BOX
+         ======================================================================== -->
+      <section id="section-gift" class="w-full max-w-md mx-auto z-10 hidden text-center transition-all duration-500">
+        <div class="romantic-card rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3 py-1 rounded-full mb-3"> Special Gift For You </span>
+          <h2 class="font-script text-3xl sm:text-4xl text-[#A84F73] mb-2">Kado Spesial Buat Kamu</h2>
+          <p class="text-sm text-[#7D5264] mb-8">Ketuk kadonya ya, sayang. Aku punya sesuatu buat kamu!</p>
+
+          <!-- Interactive 3D-like SVG/CSS Gift Box -->
+          <div class="relative h-60 flex items-center justify-center my-2">
+            <!-- Warm light burst when gift opens -->
+            <div id="gift-light-burst" class="gift-glow opacity-0 absolute w-36 h-36 rounded-full bg-gradient-to-r from-amber-200 via-pink-200 to-rose-200 blur-xl pointer-events-none"></div>
+
+            <!-- Sparkles around gift -->
+            <span class="absolute top-2 left-12 text-xl animate-twinkle">✨</span>
+            <span class="absolute top-6 right-12 text-xl animate-twinkle" style="animation-delay: 0.7s">🌟</span>
+            <span class="absolute bottom-6 left-10 text-lg animate-twinkle" style="animation-delay: 1.2s">💖</span>
+
+            <button id="btn-open-gift" type="button" aria-label="Ketuk untuk membuka kado ulang tahun" class="relative group focus:outline-none animate-gift-idle cursor-pointer select-none">
+              <!-- Soft Ground Shadow -->
+              <div class="w-40 h-5 bg-[#A84F73]/20 rounded-full blur-md mx-auto translate-y-44"></div>
+
+              <!-- Gift Container -->
+              <div id="gift-visual" class="relative w-44 h-44 mx-auto">
+                <!-- Gift Lid + Big Ribbon Bow -->
+                <div class="gift-lid absolute -top-6 left-1/2 -translate-x-1/2 w-48 z-20">
+                  <!-- Bow SVG -->
+                  <svg class="w-28 h-14 mx-auto -mb-2 drop-shadow" viewBox="0 0 120 60" fill="none">
+                    <path d="M60 45C42 45 16 32 20 15C24 -2 50 18 60 35Z" fill="#A84F73" />
+                    <path d="M60 45C78 45 104 32 100 15C96 -2 70 18 60 35Z" fill="#A84F73" />
+                    <path d="M52 42L36 58M68 42L84 58" stroke="#D8B878" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="60" cy="38" r="9" fill="#D8B878" />
+                  </svg>
+                  <!-- Box Lid -->
+                  <div class="w-48 h-11 rounded-xl bg-gradient-to-b from-[#F48FB1] to-[#E57399] border-2 border-white/70 shadow-md relative overflow-hidden">
+                    <div class="w-9 h-full bg-gradient-to-b from-[#D8B878] to-[#C6A15B] mx-auto"></div>
+                  </div>
+                </div>
+
+                <!-- Gift Box Body -->
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-32 rounded-2xl bg-gradient-to-b from-[#F8BBD0] to-[#F48FB1] border-2 border-white/80 shadow-xl overflow-hidden flex items-center justify-center">
+                  <!-- Vertical & Horizontal Ribbons -->
+                  <div class="gift-ribbon-v absolute inset-y-0 w-8 bg-gradient-to-b from-[#D8B878] to-[#C6A15B] shadow-inner"></div>
+                  <div class="gift-ribbon-h absolute inset-x-0 h-7 bg-gradient-to-r from-[#D8B878] via-[#E8CFA0] to-[#D8B878] shadow-inner"></div>
+                  <!-- Cute Heart Tag -->
+                  <div class="z-10 bg-white/95 px-2.5 py-1 rounded-full shadow text-xs font-bold text-[#A84F73] border border-pink-200">For You ♡</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <p id="gift-instruction" class="text-xs font-medium text-[#A84F73] animate-pulse mt-2">👆 Ketuk kotak kado di atas</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================================================
+       MAIN CELEBRATION WEBSITE (SECTIONS 4 – 10)
+       Terbuka secara sinematik setelah kado diketuk
+       ========================================================================== -->
+    <main id="main-content" class="hidden bg-dreamy-main relative overflow-hidden">
+      <!-- ========================================================================
+         SECTION 4 — MAIN BIRTHDAY CELEBRATION & INTERACTIVE CAKE
+         ======================================================================== -->
+      <section id="section-celebration" class="min-h-screen relative flex flex-col items-center justify-center py-16 px-4 sm:px-6 overflow-hidden">
+        <!-- Floating Decorative Balloons -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div class="absolute top-12 left-3 sm:left-12 animate-balloon">
+            <svg class="w-14 h-24 sm:w-16 sm:h-28 opacity-85" viewBox="0 0 64 110" fill="none">
+              <ellipse cx="32" cy="34" rx="26" ry="32" fill="#F8BBD0" />
+              <ellipse cx="24" cy="24" rx="6" ry="10" fill="white" fill-opacity="0.45" />
+              <path d="M32 66C30 80 36 92 31 108" stroke="#A84F73" stroke-width="1.5" stroke-dasharray="2 2" />
+            </svg>
+          </div>
+          <div class="absolute top-20 right-3 sm:right-12 animate-balloon" style="animation-delay: -2.2s">
+            <svg class="w-14 h-24 sm:w-16 sm:h-28 opacity-85" viewBox="0 0 64 110" fill="none">
+              <ellipse cx="32" cy="34" rx="26" ry="32" fill="#DCC6F5" />
+              <ellipse cx="24" cy="24" rx="6" ry="10" fill="white" fill-opacity="0.45" />
+              <path d="M32 66C34 80 28 92 33 108" stroke="#A84F73" stroke-width="1.5" stroke-dasharray="2 2" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="max-w-xl w-full mx-auto text-center z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-pink-200 shadow-sm text-xs font-semibold text-[#A84F73] mb-4">
+            <span>🎉</span>
+            <span>Our Little Love Story</span>
+            <span>🎂</span>
+          </div>
+
+          <h1 class="font-script text-5xl sm:text-6xl text-[#A84F73] drop-shadow-sm mb-2">Happy Birthday, My Love!</h1>
+          <p class="font-serif-romantic italic text-2xl sm:text-3xl text-[#4A2535] mb-3">Selamat Ulang Tahun, <span class="text-[#A84F73] font-semibold js-girlfriend-name">Sayangku</span> ♡</p>
+          <p class="text-sm sm:text-base text-[#7D5264] max-w-md mx-auto mb-8">Hari ini adalah tentang kamu—tentang senyummu, kebahagiaanmu, dan betapa bersyukurnya aku memiliki kamu di hidupku.</p>
+
+          <!-- Interactive Birthday Cake Card -->
+          <div class="romantic-card rounded-3xl p-6 sm:p-8 max-w-md mx-auto relative">
+            <div class="flex justify-between items-center text-xs text-[#7D5264] mb-2">
+              <span>✨ Kue Ulang Tahunmu</span>
+              <span id="candle-status-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">🕯️ Lilin Menyala</span>
+            </div>
+
+            <!-- Interactive Cake SVG Button -->
+            <button id="btn-birthday-cake" type="button" aria-label="Ketuk kue atau lilin untuk meniup lilin ulang tahun" class="w-full py-2 flex flex-col items-center justify-center focus:outline-none group cursor-pointer select-none">
+              <div class="relative w-64 h-60 flex items-center justify-center">
+                <!-- Sparkles around cake -->
+                <span class="absolute top-6 left-6 text-lg animate-twinkle">✨</span>
+                <span class="absolute top-10 right-6 text-lg animate-twinkle" style="animation-delay: 0.9s">✨</span>
+
+                <svg class="w-60 h-56 overflow-visible" viewBox="0 0 240 220" fill="none">
+                  <!-- Cake Plate -->
+                  <ellipse cx="120" cy="198" rx="96" ry="12" fill="#EAD7C3" />
+                  <ellipse cx="120" cy="195" rx="88" ry="9" fill="#FFF8F0" stroke="#D8B878" stroke-width="2" />
+
+                  <!-- Bottom Cake Tier -->
+                  <rect x="48" y="132" width="144" height="62" rx="14" fill="#F8BBD0" stroke="#A84F73" stroke-width="2.5" />
+                  <!-- Bottom Tier Frosting Drips -->
+                  <path d="M48 144C58 156 68 156 76 144C86 158 98 158 108 144C118 158 130 158 140 144C150 158 162 158 172 144C180 154 186 154 192 144V136C192 133 189 132 184 132H56C51 132 48 133 48 136V144Z" fill="#FFF8F0" />
+                  <!-- Decorative Hearts on Bottom Tier -->
+                  <circle cx="76" cy="172" r="4" fill="#A84F73" />
+                  <circle cx="120" cy="172" r="4" fill="#A84F73" />
+                  <circle cx="164" cy="172" r="4" fill="#A84F73" />
+
+                  <!-- Top Cake Tier -->
+                  <rect x="68" y="84" width="104" height="50" rx="12" fill="#FFD6C9" stroke="#A84F73" stroke-width="2.5" />
+                  <!-- Top Tier Frosting Drips -->
+                  <path d="M68 96C76 106 86 106 94 96C103 108 115 108 124 96C133 108 143 108 152 96C160 106 166 106 172 96V88C172 85 168 84 162 84H78C72 84 68 85 68 88V96Z" fill="#FFF8F0" />
+
+                  <!-- Strawberries on Top -->
+                  <circle cx="86" cy="82" r="6" fill="#E53935" />
+                  <circle cx="154" cy="82" r="6" fill="#E53935" />
+
+                  <!-- 3 Birthday Candles -->
+                  <!-- Left Candle -->
+                  <rect x="96" y="48" width="10" height="36" rx="4" fill="#FFF8F0" stroke="#A84F73" stroke-width="2" />
+                  <path d="M96 60L106 55M96 72L106 67" stroke="#F48FB1" stroke-width="2" />
+                  <line x1="101" y1="43" x2="101" y2="48" stroke="#4A2535" stroke-width="2" />
+
+                  <!-- Center Candle -->
+                  <rect x="115" y="42" width="10" height="42" rx="4" fill="#FFF8F0" stroke="#A84F73" stroke-width="2" />
+                  <path d="M115 55L125 50M115 68L125 63" stroke="#F48FB1" stroke-width="2" />
+                  <line x1="120" y1="37" x2="120" y2="42" stroke="#4A2535" stroke-width="2" />
+
+                  <!-- Right Candle -->
+                  <rect x="134" y="48" width="10" height="36" rx="4" fill="#FFF8F0" stroke="#A84F73" stroke-width="2" />
+                  <path d="M134 60L144 55M134 72L144 67" stroke="#F48FB1" stroke-width="2" />
+                  <line x1="139" y1="43" x2="139" y2="48" stroke="#4A2535" stroke-width="2" />
+
+                  <!-- Candle Flames Group -->
+                  <g id="cake-flames">
+                    <!-- Left Flame -->
+                    <g class="animate-candle-flame" style="transform-origin: 101px 42px">
+                      <circle cx="101" cy="34" r="12" fill="#FFD54F" fill-opacity="0.35" />
+                      <path d="M101 22C101 22 94 31 94 36C94 40 97 43 101 43C105 43 108 40 108 36C108 31 101 22 101 22Z" fill="#FFA000" />
+                      <path d="M101 27C101 27 97 33 97 36.5C97 39 98.8 41 101 41C103.2 41 105 39 105 36.5C105 33 101 27 101 27Z" fill="#FFF176" />
+                    </g>
+                    <!-- Center Flame -->
+                    <g class="animate-candle-flame" style="transform-origin: 120px 36px; animation-delay: 0.2s">
+                      <circle cx="120" cy="28" r="14" fill="#FFD54F" fill-opacity="0.35" />
+                      <path d="M120 15C120 15 112 25 112 30.5C112 35 115.5 38 120 38C124.5 38 128 35 128 30.5C128 25 120 15 120 15Z" fill="#FFA000" />
+                      <path d="M120 21C120 21 116 27 116 31C116 33.8 117.8 36 120 36C122.2 36 124 33.8 124 31C124 27 120 21 120 21Z" fill="#FFF176" />
+                    </g>
+                    <!-- Right Flame -->
+                    <g class="animate-candle-flame" style="transform-origin: 139px 42px; animation-delay: 0.4s">
+                      <circle cx="139" cy="34" r="12" fill="#FFD54F" fill-opacity="0.35" />
+                      <path d="M139 22C139 22 132 31 132 36C132 40 135 43 139 43C143 43 146 40 146 36C146 31 139 22 139 22Z" fill="#FFA000" />
+                      <path d="M139 27C139 27 135 33 135 36.5C135 39 136.8 41 139 41C141.2 41 143 39 143 36.5C143 33 139 27 139 27Z" fill="#FFF176" />
+                    </g>
+                  </g>
+
+                  <!-- Smoke Puff Group (Hidden while lit) -->
+                  <g id="cake-smoke" class="hidden">
+                    <circle cx="101" cy="34" r="5" fill="#9E9E9E" fill-opacity="0.5" />
+                    <circle cx="120" cy="26" r="6" fill="#9E9E9E" fill-opacity="0.5" />
+                    <circle cx="139" cy="34" r="5" fill="#9E9E9E" fill-opacity="0.5" />
+                  </g>
+                </svg>
+              </div>
+            </button>
+
+            <p id="cake-wish-message" class="font-serif-romantic italic text-xl sm:text-2xl text-[#A84F73] min-h-[32px] transition-all duration-300">Ketuk lilin kuenya untuk tiup lilin & make a wish ya ♡</p>
+          </div>
+
+          <div class="mt-8">
+            <a href="#section-letter" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#A84F73] bg-white/80 px-5 py-2.5 rounded-full border border-pink-200 shadow-sm hover:bg-pink-50 transition">
+              <span>Baca Surat Cintaku</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 5 — ROMANTIC LOVE LETTER
+         ======================================================================== -->
+      <section id="section-letter" class="py-16 px-4 sm:px-6 max-w-2xl mx-auto reveal-item">
+        <div class="text-center mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3.5 py-1 rounded-full"> A Letter For You </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#A84F73] mt-2">Sepucuk Surat Cinta</h2>
+          <p class="text-sm text-[#7D5264] mt-1">Ketuk amplop di bawah ini untuk membaca isi hatiku ♡</p>
+        </div>
+
+        <!-- Envelope Trigger (Shown before opening) -->
+        <div id="envelope-wrapper" class="max-w-md mx-auto">
+          <button id="btn-open-envelope" type="button" class="w-full romantic-card rounded-3xl p-8 text-center group hover:shadow-xl transition relative overflow-hidden cursor-pointer">
+            <div id="envelope-visual" class="relative w-64 h-44 mx-auto bg-gradient-to-b from-[#FCE4EC] to-[#F8BBD0] rounded-2xl border-2 border-white shadow-md flex items-center justify-center overflow-hidden">
+              <!-- Envelope Flap -->
+              <div class="envelope-flap absolute top-0 inset-x-0 h-24 bg-[#F48FB1]/80" style="clip-path: polygon(0 0, 100% 0, 50% 100%)"></div>
+              <!-- Wax Seal Heart -->
+              <div class="z-10 w-12 h-12 rounded-full bg-[#A84F73] border-2 border-[#D8B878] shadow-md flex items-center justify-center text-white text-xl group-hover:scale-110 transition">♡</div>
+            </div>
+            <p class="mt-5 text-sm font-semibold text-[#A84F73]">💌 Ketuk Amplop Untuk Membuka Surat</p>
+          </button>
+        </div>
+
+        <!-- Realistic Physical Letter Paper (Revealed after opening envelope) -->
+        <div id="letter-paper-container" class="hidden mt-4 transition-all duration-700">
+          <div class="letter-paper rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <!-- Pressed Flower Ornaments -->
+            <span class="absolute top-4 right-5 text-2xl opacity-75 select-none" aria-hidden="true">🌸</span>
+            <span class="absolute bottom-4 left-5 text-2xl opacity-75 select-none" aria-hidden="true">🌷</span>
+
+            <div class="flex items-center justify-between border-b border-pink-200/70 pb-3 mb-5">
+              <span class="font-script text-2xl text-[#A84F73]">My Dearest <span class="js-nickname">Sayang</span>,</span>
+              <span class="text-xs text-[#7D5264] italic">Special Birthday Edition</span>
+            </div>
+
+            <!-- Typewriter Love Letter Body -->
+            <div class="text-right mb-3"><button id="btn-finish-typing" type="button" class="text-xs font-medium text-[#A84F73] underline">Tampilkan Semua Teks</button></div>
+            <div id="letter-typewriter" class="font-serif-romantic text-lg sm:text-xl leading-relaxed text-[#4A2535] whitespace-pre-line min-h-[220px]"></div>
+
+            <div class="mt-6 pt-4 border-t border-pink-200/60 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-[#7D5264]">Dengan seluruh cintaku,</p>
+                <p class="font-script text-2xl text-[#A84F73] js-sender-name">Yang Selalu Menyayangimu</p>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 6 — FIVE FLOWERS, FIVE LOVE MESSAGES
+         ======================================================================== -->
+      <section id="section-flowers" class="py-16 px-4 sm:px-6 max-w-2xl mx-auto reveal-item">
+        <div class="text-center mb-6">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3.5 py-1 rounded-full"> Five Blooming Wishes </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#A84F73] mt-2">Lima Bunga, Lima Pesan Cinta</h2>
+          <p class="text-sm text-[#7D5264] mt-1">Ketuk setiap kuntum bunga di dalam pot untuk membaca pesan rahasia di dalamnya 🌸</p>
+        </div>
+
+        <div class="romantic-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+          <!-- Progress Counter of Clicked Flowers -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-pink-200 text-xs font-medium text-[#7D5264] mb-3">
+            <span>🌷 Bunga yang sudah kamu petik:</span>
+            <span id="flower-counter" class="font-bold text-[#A84F73]">0 / 5</span>
+          </div>
+
+          <!-- Interactive SVG Potted 5 Flowers -->
+          <div class="w-full max-w-md mx-auto">
+            <svg id="flowers-svg" class="w-full h-auto max-h-[370px] overflow-visible select-none" viewBox="0 0 360 320" fill="none">
+              <!-- Soft Garden Glow Behind Pot -->
+              <circle cx="180" cy="150" r="115" fill="#F8BBD0" fill-opacity="0.22" />
+
+              <!-- FLOWER 1 (Far Left) -->
+              <g class="flower-stem-group" data-flower-index="0" tabindex="0" role="button" aria-label="Bunga 1: Tentang Senyummu">
+                <path d="M145 215 Q110 165 82 115" stroke="#689F38" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M115 170 Q92 165 98 150 Q112 155 115 170Z" fill="#8BC34A" />
+                <g transform="translate(82, 110)">
+                  <circle cx="0" cy="-16" r="13" fill="#F8BBD0" />
+                  <circle cx="15" cy="-5" r="13" fill="#F8BBD0" />
+                  <circle cx="10" cy="13" r="13" fill="#F8BBD0" />
+                  <circle cx="-10" cy="13" r="13" fill="#F8BBD0" />
+                  <circle cx="-15" cy="-5" r="13" fill="#F8BBD0" />
+                  <circle cx="0" cy="0" r="9" fill="#FFD54F" />
+                  <text x="0" y="4" text-anchor="middle" fill="#A84F73" font-size="10" font-weight="bold">1</text>
+                </g>
+              </g>
+
+              <!-- FLOWER 2 (Mid Left) -->
+              <g class="flower-stem-group" data-flower-index="1" tabindex="0" role="button" aria-label="Bunga 2: Tentang Kebahagiaanmu">
+                <path d="M162 215 Q140 150 130 82" stroke="#558B2F" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M146 155 Q125 145 132 132 Q148 140 146 155Z" fill="#7CB342" />
+                <g transform="translate(130, 78)">
+                  <circle cx="0" cy="-16" r="13" fill="#DCC6F5" />
+                  <circle cx="15" cy="-5" r="13" fill="#DCC6F5" />
+                  <circle cx="10" cy="13" r="13" fill="#DCC6F5" />
+                  <circle cx="-10" cy="13" r="13" fill="#DCC6F5" />
+                  <circle cx="-15" cy="-5" r="13" fill="#DCC6F5" />
+                  <circle cx="0" cy="0" r="9" fill="#FFF176" />
+                  <text x="0" y="4" text-anchor="middle" fill="#6A357A" font-size="10" font-weight="bold">2</text>
+                </g>
+              </g>
+
+              <!-- FLOWER 3 (Center Tallest) -->
+              <g class="flower-stem-group" data-flower-index="2" tabindex="0" role="button" aria-label="Bunga 3: Tentang Mimpi Kita">
+                <path d="M180 215 Q180 140 180 62" stroke="#689F38" stroke-width="5" stroke-linecap="round" />
+                <path d="M180 148 Q202 138 196 125 Q182 132 180 148Z" fill="#8BC34A" />
+                <g transform="translate(180, 58)">
+                  <circle cx="0" cy="-17" r="14" fill="#F48FB1" />
+                  <circle cx="16" cy="-5" r="14" fill="#F48FB1" />
+                  <circle cx="10" cy="14" r="14" fill="#F48FB1" />
+                  <circle cx="-10" cy="14" r="14" fill="#F48FB1" />
+                  <circle cx="-16" cy="-5" r="14" fill="#F48FB1" />
+                  <circle cx="0" cy="0" r="10" fill="#FFD54F" />
+                  <text x="0" y="4" text-anchor="middle" fill="#A84F73" font-size="10" font-weight="bold">3</text>
+                </g>
+              </g>
+
+              <!-- FLOWER 4 (Mid Right) -->
+              <g class="flower-stem-group" data-flower-index="3" tabindex="0" role="button" aria-label="Bunga 4: Tentang Terima Kasih">
+                <path d="M198 215 Q220 150 230 82" stroke="#558B2F" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M214 155 Q235 145 228 132 Q212 140 214 155Z" fill="#7CB342" />
+                <g transform="translate(230, 78)">
+                  <circle cx="0" cy="-16" r="13" fill="#FFD6C9" />
+                  <circle cx="15" cy="-5" r="13" fill="#FFD6C9" />
+                  <circle cx="10" cy="13" r="13" fill="#FFD6C9" />
+                  <circle cx="-10" cy="13" r="13" fill="#FFD6C9" />
+                  <circle cx="-15" cy="-5" r="13" fill="#FFD6C9" />
+                  <circle cx="0" cy="0" r="9" fill="#FFD54F" />
+                  <text x="0" y="4" text-anchor="middle" fill="#A84F73" font-size="10" font-weight="bold">4</text>
+                </g>
+              </g>
+
+              <!-- FLOWER 5 (Far Right) -->
+              <g class="flower-stem-group" data-flower-index="4" tabindex="0" role="button" aria-label="Bunga 5: Tentang Cintaku">
+                <path d="M215 215 Q250 165 278 115" stroke="#689F38" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M245 170 Q268 165 262 150 Q248 155 245 170Z" fill="#8BC34A" />
+                <g transform="translate(278, 110)">
+                  <circle cx="0" cy="-16" r="13" fill="#F8BBD0" />
+                  <circle cx="15" cy="-5" r="13" fill="#F8BBD0" />
+                  <circle cx="10" cy="13" r="13" fill="#F8BBD0" />
+                  <circle cx="-10" cy="13" r="13" fill="#F8BBD0" />
+                  <circle cx="-15" cy="-5" r="13" fill="#F8BBD0" />
+                  <circle cx="0" cy="0" r="9" fill="#FFD54F" />
+                  <text x="0" y="4" text-anchor="middle" fill="#A84F73" font-size="10" font-weight="bold">5</text>
+                </g>
+              </g>
+
+              <!-- Romantic Flower Pot -->
+              <g>
+                <ellipse cx="180" cy="296" rx="58" ry="8" fill="#A84F73" fill-opacity="0.18" />
+                <path d="M126 222H234L220 292C219 296 215 298 210 298H150C145 298 141 296 140 292L126 222Z" fill="#E6A1B5" stroke="#A84F73" stroke-width="2.5" />
+                <rect x="118" y="206" width="124" height="18" rx="7" fill="#F48FB1" stroke="#A84F73" stroke-width="2.5" />
+                <!-- Heart label on pot -->
+                <circle cx="180" cy="258" r="16" fill="#FFF8F0" stroke="#D8B878" stroke-width="2" />
+                <path d="M180 266C174 261 171 257 171 254C171 251.5 173 250 175.2 250C177 250 178.8 251 180 252.8C181.2 251 183 250 184.8 250C187 250 189 251.5 189 254C189 257 186 261 180 266Z" fill="#A84F73" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Quick Touch Pills for Mobile Accessibility -->
+          <div class="flex flex-wrap justify-center gap-2 mt-2">
+            <button type="button" data-flower-index="0" class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-pink-200 text-[#A84F73] hover:bg-pink-50 active:scale-95 transition">🌸 Bunga 1</button>
+            <button type="button" data-flower-index="1" class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-pink-200 text-[#A84F73] hover:bg-pink-50 active:scale-95 transition">🪻 Bunga 2</button>
+            <button type="button" data-flower-index="2" class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-pink-200 text-[#A84F73] hover:bg-pink-50 active:scale-95 transition">🌺 Bunga 3</button>
+            <button type="button" data-flower-index="3" class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-pink-200 text-[#A84F73] hover:bg-pink-50 active:scale-95 transition">🌷 Bunga 4</button>
+            <button type="button" data-flower-index="4" class="flower-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-pink-200 text-[#A84F73] hover:bg-pink-50 active:scale-95 transition">💮 Bunga 5</button>
+          </div>
+
+          <!-- Mini Note Popup Inside Card -->
+          <div id="flower-note-card" class="mt-6 bg-[#FFFDF9] border-2 border-[#F48FB1] rounded-2xl p-5 shadow-md text-left transition-all duration-300">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="flower-note-title" class="font-script text-2xl text-[#A84F73]">Ketuk Salah Satu Bunga ♡</span>
+              <button id="btn-close-flower-note" type="button" class="text-xs text-[#7D5264] hover:text-[#A84F73] px-2 py-1 rounded-lg">Tutup ✕</button>
+            </div>
+            <p id="flower-note-body" class="font-serif-romantic italic text-lg text-[#4A2535]">"Pilih bunga nomor 1 sampai 5 di atas untuk melihat lima harapan dan ungkapan cintaku buat kamu."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 7 — OUR POLAROID MEMORIES
+         ======================================================================== -->
+      <section id="section-polaroids" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto reveal-item">
+        <div class="text-center mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3.5 py-1 rounded-full"> Scrapbook of Us </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#A84F73] mt-2">Kenangan Manis Kita</h2>
+          <p class="text-sm text-[#7D5264] mt-1">Ketuk untuk melihat kenangan kita ♡ (Ketuk foto sekali lagi untuk memperbesar)</p>
+        </div>
+
+        <!-- Controls to Flip All or Reset -->
+        <div class="flex justify-center gap-3 mb-8">
+          <button id="btn-flip-all-polaroids" type="button" class="px-4 py-2 rounded-full bg-white/90 border border-pink-200 text-xs font-semibold text-[#A84F73] shadow-sm hover:bg-pink-50 active:scale-95 transition">
+            ✨ Buka Semua Polaroid
+          </button>
+        </div>
+
+        <!-- Polaroid Grid (Rendered dynamically from CONFIG.memories) -->
+        <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 8 — OUR LOVE STORY TIMELINE
+         ======================================================================== -->
+      <section id="section-timeline" class="py-16 px-4 sm:px-6 max-w-2xl mx-auto reveal-item">
+        <div class="text-center mb-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3.5 py-1 rounded-full"> Step by Step With You </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#A84F73] mt-2">Perjalanan Cinta Kita</h2>
+          <p class="text-sm text-[#7D5264] mt-1">Setiap momen bersamamu adalah bagian favorit dalam hidupku ♡</p>
+        </div>
+
+        <div class="relative pl-8 sm:pl-10">
+          <!-- Vertical Rose-Gold Line -->
+          <div class="absolute left-3.5 sm:left-4 top-2 bottom-2 w-1 bg-pink-200/80 rounded-full overflow-hidden">
+            <div id="timeline-progress-line" class="w-full bg-gradient-to-b from-[#F48FB1] via-[#A84F73] to-[#D8B878] transition-all duration-300" style="height: 25%"></div>
+          </div>
+
+          <!-- Timeline Items Container (Rendered dynamically from CONFIG.timeline) -->
+          <div id="timeline-container" class="space-y-7"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 9 — OUR LOVE PLAYLIST (ROMANTIC MUSIC PLAYER)
+         ======================================================================== -->
+      <section id="section-playlist" class="py-16 px-4 sm:px-6 max-w-xl mx-auto reveal-item">
+        <div class="text-center mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3.5 py-1 rounded-full"> Melodies of Us </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#A84F73] mt-2">Our Love Playlist</h2>
+          <p class="text-sm text-[#7D5264] mt-1">Lagu-lagu yang selalu mengingatkanku tentang kamu dan cerita kita 🎶</p>
+        </div>
+
+        <div id="player-card" class="romantic-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+          <!-- Top Now Playing Bar -->
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#A84F73]">Now Playing</span>
+              <span id="audio-source-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 text-[#A84F73] font-medium"> Melodi Romantis </span>
+            </div>
+            <!-- Animated Equalizer Visualizer -->
+            <div id="eq-visualizer" class="flex items-end gap-1 h-6">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </div>
+
+          <!-- Album Cover & Track Info -->
+          <div class="flex flex-col sm:flex-row items-center gap-5 mb-6">
+            <div class="relative w-32 h-32 rounded-full bg-gradient-to-tr from-[#A84F73] via-[#F48FB1] to-[#FFD6C9] p-1.5 shadow-lg flex-shrink-0">
+              <div id="album-disc" class="spin-slow w-full h-full rounded-full overflow-hidden relative flex items-center justify-center bg-[#4A2535]">
+                <img id="player-cover" src="#" alt="Album Cover" class="w-full h-full object-cover opacity-90 hidden" />
+                <div id="player-cover-fallback" class="inset-0 flex flex-col items-center justify-center text-center p-2 bg-gradient-to-br from-[#F8BBD0] via-[#F48FB1] to-[#A84F73] w-full h-full">
+                  <span class="text-2xl">💖</span>
+                </div>
+                <div class="absolute w-7 h-7 rounded-full bg-[#FFF8F0] border-2 border-[#D8B878]"></div>
+              </div>
+            </div>
+
+            <div class="text-center sm:text-left flex-1 min-w-0">
+              <h3 id="player-title" class="font-serif-romantic font-bold text-2xl text-[#4A2535] truncate">Judul Lagu</h3>
+              <p id="player-artist" class="text-sm text-[#7D5264] truncate mb-2">Nama Penyanyi</p>
+              <p id="player-note" class="text-xs text-[#A84F73] bg-pink-50/90 border border-pink-200/70 rounded-xl px-3 py-1.5 inline-block">✨ Ketuk tombol Play untuk memutar lagu</p>
+              <a id="player-listen-link" target="_blank" rel="noopener noreferrer" class="block mt-2 text-sm underline text-[#A84F73]">Dengarkan di Spotify</a>
+            </div>
+          </div>
+
+          <!-- Seek Progress Bar -->
+          <div class="mb-4">
+            <input id="player-seek" type="range" min="0" max="100" value="0" aria-label="Progress lagu" class="romantic-range w-full cursor-pointer" />
+            <div class="flex justify-between text-[11px] font-medium text-[#7D5264] mt-1">
+              <span id="player-current-time">0:00</span>
+              <span id="player-duration">0:00</span>
+            </div>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="flex items-center justify-center gap-5 my-4">
+            <button
+              id="btn-prev-track"
+              type="button"
+              aria-label="Lagu sebelumnya"
+              class="w-11 h-11 rounded-full bg-white border border-pink-200 flex items-center justify-center text-[#A84F73] hover:bg-pink-50 active:scale-90 transition shadow-sm"
+            >
+              ⏮
+            </button>
+            <button
+              id="btn-play-toggle"
+              type="button"
+              aria-label="Putar atau Jeda Lagu"
+              class="w-15 h-15 w-14 h-14 rounded-full bg-gradient-to-r from-[#F48FB1] to-[#A84F73] text-white flex items-center justify-center text-xl shadow-lg shadow-pink-300/60 hover:opacity-95 active:scale-90 transition"
+            >
+              ▶
+            </button>
+            <button
+              id="btn-next-track"
+              type="button"
+              aria-label="Lagu berikutnya"
+              class="w-11 h-11 rounded-full bg-white border border-pink-200 flex items-center justify-center text-[#A84F73] hover:bg-pink-50 active:scale-90 transition shadow-sm"
+            >
+              ⏭
+            </button>
+          </div>
+
+          <!-- Volume Control -->
+          <div class="flex items-center gap-3 bg-white/70 px-4 py-2.5 rounded-2xl border border-pink-100 mb-5">
+            <button id="btn-mute-toggle" type="button" aria-label="Mute volume" class="text-sm text-[#A84F73]">🔊</button>
+            <input id="player-volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume musik" class="romantic-range flex-1 cursor-pointer" />
+          </div>
+
+          <!-- Playlist Track List -->
+          <div class="border-t border-pink-200/60 pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#7D5264] mb-2.5">Daftar Lagu Spesial Kita</p>
+            <div id="playlist-items" class="space-y-2"></div>
+          </div>
+
+          <!-- Hidden HTML5 Audio Element -->
+          <audio id="html5-audio" preload="metadata"></audio>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 10 — LOVE NOTES JAR (RANDOM GACHA)
+         ======================================================================== -->
+      <section id="section-jar" class="py-16 px-4 sm:px-6 max-w-xl mx-auto reveal-item">
+        <div class="text-center mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#A84F73] bg-pink-100/80 px-3.5 py-1 rounded-full"> Love Notes Gacha </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#A84F73] mt-2">Toples Catatan Cinta</h2>
+          <p class="text-sm text-[#7D5264] mt-1">Kalau kamu lagi butuh senyum, ketuk toples ini ya, sayang ♡</p>
+        </div>
+
+        <div class="romantic-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+          <!-- Cycle Progress Indicator -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-pink-200 text-xs font-medium text-[#7D5264] mb-4">
+            <span>💌 Catatan terbuka:</span>
+            <span id="jar-counter" class="font-bold text-[#A84F73]">0 / 20</span>
+          </div>
+
+          <!-- Interactive Glass Jar SVG Button -->
+          <div class="my-2 flex justify-center">
+            <button id="btn-love-jar" type="button" aria-label="Ketuk toples untuk mengambil catatan cinta acak" class="group focus:outline-none cursor-pointer select-none relative">
+              <svg id="jar-svg" class="w-52 h-64 overflow-visible transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 200 250" fill="none">
+                <!-- Soft Shadow -->
+                <ellipse cx="100" cy="236" rx="68" ry="10" fill="#A84F73" fill-opacity="0.16" />
+
+                <!-- Glass Jar Body -->
+                <rect x="36" y="54" width="128" height="174" rx="34" fill="white" fill-opacity="0.65" stroke="#F48FB1" stroke-width="3" />
+                <!-- Glass Highlight Reflection -->
+                <path d="M50 76V196" stroke="white" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8" />
+
+                <!-- Rolled Paper Notes Inside Jar -->
+                <g id="jar-papers">
+                  <rect x="54" y="190" width="34" height="12" rx="6" transform="rotate(-12 54 190)" fill="#FFD6C9" stroke="#A84F73" stroke-width="1.2" />
+                  <rect x="92" y="196" width="36" height="12" rx="6" transform="rotate(8 92 196)" fill="#F8BBD0" stroke="#A84F73" stroke-width="1.2" />
+                  <rect x="115" y="178" width="34" height="12" rx="6" transform="rotate(-18 115 178)" fill="#DCC6F5" stroke="#A84F73" stroke-width="1.2" />
+                  <rect x="58" y="168" width="36" height="12" rx="6" transform="rotate(15 58 168)" fill="#FFF8F0" stroke="#D8B878" stroke-width="1.5" />
+                  <rect x="88" y="164" width="36" height="12" rx="6" transform="rotate(-6 88 164)" fill="#F48FB1" stroke="#A84F73" stroke-width="1.2" />
+                  <rect x="52" y="146" width="34" height="12" rx="6" transform="rotate(-8 52 146)" fill="#DCC6F5" stroke="#A84F73" stroke-width="1.2" />
+                  <rect x="108" y="150" width="36" height="12" rx="6" transform="rotate(14 108 150)" fill="#FFD6C9" stroke="#A84F73" stroke-width="1.2" />
+                  <rect x="76" y="138" width="36" height="12" rx="6" transform="rotate(5 76 138)" fill="#F8BBD0" stroke="#A84F73" stroke-width="1.2" />
+                </g>
+
+                <!-- Pastel Lid & Ribbon -->
+                <rect x="52" y="34" width="96" height="20" rx="8" fill="#F8BBD0" stroke="#A84F73" stroke-width="2.5" />
+                <rect x="60" y="24" width="80" height="12" rx="6" fill="#FFD6C9" stroke="#A84F73" stroke-width="2" />
+                <!-- Ribbon Bow on Neck -->
+                <path d="M50 55H150" stroke="#D8B878" stroke-width="5" stroke-linecap="round" />
+                <circle cx="100" cy="55" r="6" fill="#A84F73" />
+
+                <!-- Front Heart Sticker Label -->
+                <rect x="64" y="96" width="72" height="42" rx="10" fill="#FFF8F0" stroke="#D8B878" stroke-width="2" />
+                <text x="100" y="115" text-anchor="middle" fill="#A84F73" font-size="11" font-weight="bold">LOVE NOTES</text>
+                <text x="100" y="130" text-anchor="middle" fill="#F48FB1" font-size="12">♡ ♡ ♡</text>
+              </svg>
+            </button>
+          </div>
+
+          <p class="text-xs font-semibold text-[#A84F73] mb-4">👆 Ketuk toples untuk mengambil gulungan kertas</p>
+
+          <!-- Unrolled Random Note Display -->
+          <div id="jar-note-result" class="bg-gradient-to-br from-[#FFFDF9] to-[#FFF0F5] border-2 border-[#D8B878] rounded-2xl p-5 shadow-md relative transition-all duration-300">
+            <div class="text-xs font-semibold text-[#A84F73] uppercase tracking-wider mb-1">✨ Pesan Cinta Untukmu ✨</div>
+            <p id="jar-note-text" class="font-serif-romantic italic text-xl sm:text-2xl text-[#4A2535] my-2">"Kamu adalah salah satu alasan favoritku untuk tersenyum."</p>
+            <div class="mt-3 flex justify-center gap-3">
+              <button id="btn-another-note" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-[#F48FB1] to-[#A84F73] text-white text-xs font-semibold shadow hover:opacity-95 active:scale-95 transition">
+                Ambil Catatan Lain 💌
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         ROMANTIC FOOTER & BACK TO TOP
+         ======================================================================== -->
+      <footer class="py-12 px-4 text-center border-t border-pink-200/50 bg-white/50">
+        <p class="font-script text-3xl text-[#A84F73] mb-1">Happy Birthday, <span class="js-girlfriend-name">Sayangku</span> ♡</p>
+        <p class="text-xs text-[#7D5264] mb-6">Dibuat sepenuh hati oleh <span class="font-semibold text-[#A84F73] js-sender-name">Aku</span> — Untuk hari spesialmu.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-back-to-top" type="button" class="px-5 py-2.5 rounded-full bg-white border border-pink-200 text-xs font-semibold text-[#A84F73] shadow-sm hover:bg-pink-50 active:scale-95 transition">↑ Kembali ke Atas</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==========================================================================
+       MODAL LIGHTBOX UNTUK FOTO POLAROID
+       ========================================================================== -->
+    <div id="polaroid-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Foto kenangan">
+      <div class="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative border-2 border-pink-200 animate-float" style="animation-duration: 7s">
+        <button id="btn-close-modal" type="button" aria-label="Tutup perbesaran foto" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-pink-100 text-[#A84F73] font-bold flex items-center justify-center hover:bg-pink-200 transition">
+          ✕
+        </button>
+
+        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-pink-50 border border-pink-100 mb-4 flex items-center justify-center">
+          <img id="modal-image" src="#" alt="Kenangan Kita" class="w-full h-full object-cover hidden" />
+          <div id="modal-illustration" class="w-full h-full flex items-center justify-center"></div>
+        </div>
+
+        <p id="modal-date" class="text-xs font-semibold uppercase tracking-wider text-[#A84F73] text-center mb-1"></p>
+        <p id="modal-caption" class="font-serif-romantic italic text-xl text-center text-[#4A2535] mb-5"></p>
+
+        <div class="flex items-center justify-between gap-3">
+          <button id="btn-modal-prev" type="button" class="flex-1 py-2.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-xs font-semibold text-[#A84F73] transition">← Foto Sebelumnya</button>
+          <button id="btn-modal-next" type="button" class="flex-1 py-2.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-xs font-semibold text-[#A84F73] transition">Foto Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+       FILE: js/config.js
+       PUSAT KONFIGURASI DATA PERSONAL (Mudah diedit tanpa mengubah logika kode)
+       ========================================================================== -->
+    <script>
+      const CONFIG = {
+        girlfriendName: "Rosaliana Fara Intan Fara Tiwi",
+        nickname: "Rosaliana",
+        senderName: "Yusron",
+
+        // Konfigurasi Tanggal Ulang Tahun
+        // Jika ulang tahun tahun ini sudah lewat, countdown berlanjut ke tahun berikutnya.
+        birthday: {
+          date: "2026-12-29",
+          time: "00:02:10",
+          timezone: "Asia/Jakarta",
+        },
+
+        // PIN 4 Digit untuk membuka gembok hati (Section 2)
+        secretPin: "0000",
+
+        // Isi Surat Cinta Romantis (Section 5)
+        loveLetter: "Happy birthday, my favorite personnn!! 🥳🎂🤍🩷\n\nHAPPY BIRTHDAYYYY, Rosalianaa Intan Fara Tiwi🩷Akhirnya hari yang kamu tunggu-tunggu datang juga. Hari di mana seseorang yang begitu berarti buat aku bertambah usia lagi. WKWKWK. Rasanya waktu cepat banget berlalu yaa. Banyak hal yang sudah kita lewati, banyak cerita yang sudah kita bagikan, dan sekarang kamu kembali membuka satu lembaran baru dalam kehidupan kamu,Rosalianaa maafyaa ndak bisa merayakan langsung dihadapan kamu tapi segenap hati mengucapkan🥺\n\nSebelum kamu membaca lebih jauh, aku mau bilang satu hal dulu. Hari ini bukan cuma tentang bertambahnya angka usia kamu, tetapi juga tentang bagaimana kamu sudah berhasil melewati begitu banyak hal sampai bisa berada di titik ini. Aku mungkin nggak tahu semua cerita yang pernah kamu lalui, semua hal yang pernah kamu pikirkan, atau semua perjuangan yang nggak selalu kamu ceritakan. Tapi satu hal yang aku harapkan, semoga kamu selalu punya alasan untuk bangga sama diri sendiri.\n\nDi hari spesial kamu ini, aku punya banyak sekali doa yang ingin aku sampaikan.\n\nSemoga di usia yang baru ini, kamu selalu diberikan kesehatan, umur yang berkah, hati yang tenang, pikiran yang dipenuhi hal-hal baik, rezeki yang semakin lancar, dan kebahagiaan yang nggak pernah habis. Semoga setiap langkah yang kamu ambil selalu dipertemukan dengan jalan yang baik. Kalau ada sesuatu yang sedang kamu perjuangkan, semoga suatu saat nanti kamu bisa melihat hasilnya dan berkata, \"ternyata semua usaha aku selama ini nggak sia-sia.\"\n\nAku berharap tahun ini menjadi tahun yang lebih baik dari tahun-tahun sebelumnya. Semoga semakin banyak impian yang berhasil kamu wujudkan, semakin banyak kesempatan yang datang, dan semakin banyak kabar baik yang menghampiri kehidupan kamu.\n\nKalau suatu hari nanti kamu merasa lelah dengan banyaknya hal yang harus kamu hadapi, jangan lupa kalau kamu juga manusia yang boleh beristirahat. Kamu nggak harus selalu kuat setiap waktu. Nggak harus selalu terlihat baik-baik saja di depan semua orang. Nggak harus memaksakan diri untuk menyelesaikan semuanya sekaligus.\n\nPelan-pelan saja yaa. Nikmati setiap proses yang sedang kamu jalani. Jangan terlalu keras sama diri sendiri hanya karena ada beberapa hal yang belum berjalan sesuai keinginan kamu. Setiap orang punya waktunya masing-masing, dan aku harap kamu nggak pernah merasa tertinggal hanya karena melihat pencapaian orang lain.\n\nAku juga berharap kamu nggak kehilangan sisi sederhana dari diri kamu. Tetap jadi seseorang yang bisa tertawa karena hal-hal kecil, tetap punya rasa penasaran terhadap hal baru, tetap menikmati makanan kesukaan, tetap bisa bercanda tentang hal-hal nggak jelas, dan tetap menjadi diri kamu sendiri.\n\nOh iya, ada satu hal yang ingin aku ingatkan. Jangan lupa menjaga diri sendiri. Jangan sampai terlalu sibuk dengan kegiatan sampai lupa makan.ingatt yaaa kamuu adaa asam lambung, nanti kalo jarang mam kamu minum obat mah lagii,nanti janji yaaa kedepannya jangan telat mam 🫶 dan 1 lagi jangan terlalu sering begadang kalau begadang pun jangan malam\" poll batas nyaa jam2. Kalau badan sudah capek, istirahat. Kalau sedang banyak pikiran, jangan semuanya dipendam sendirian. Aku ada mungkin nggak bisa selalu berada di samping kamu, tapi aku berharap kamu tahu bahwa kamu boleh berbagi cerita kapan pun kamu merasa nyaman.Maaf yaaa akuu banyak larang kamuu😁\n\nDan tentang kita...\n\nAku bersyukur banget karena dari sekian banyak orang yang bisa kita temui di dunia ini, ternyata kita punya kesempatan untuk saling mengenal. Mungkin awalnya kita nggak pernah membayangkan akan sampai sejauh ini. Dari percakapan sederhana, obrolan random, saling bertanya tentang kegiatan sehari-hari, sampai akhirnya ada banyak cerita yang menjadi bagian dari kehidupan kita.\n\nKadang aku suka berpikir, ternyata seseorang bisa menjadi begitu berarti hanya dari hal-hal sederhana yang dilakukannya. Sesederhana mengirim pesan, menanyakan kabar, mengingatkan untuk makan, menceritakan kejadian hari ini, atau sekadar menemani ngobrol ketika sedang nggak ada kegiatan.\n\nMungkin buat sebagian orang hal-hal seperti itu terlihat biasa saja. Tapi buat aku, perhatian kecil seperti itu punya arti tersendiri.\n\nAku suka ketika kamu bercerita tentang apa pun yang terjadi dalam hari kamu. Bahkan kalau ceritanya cuma tentang hal random yang sebenarnya nggak terlalu penting, aku tetap ingin mendengarnya. Karena aku nggak cuma ingin tahu tentang hal-hal besar dalam kehidupan kamu, aku juga ingin mengenal keseharian kamu.\n\nAku ingin tahu bagaimana hari kamu berjalan, apa yang membuat kamu tertawa, apa yang membuat kamu kesal, apa yang sedang kamu sukai, dan hal-hal kecil apa yang sedang memenuhi pikiran kamu.\n\nJadi jangan pernah berpikir kalau cerita kamu terlalu sederhana untuk dibagikan. Aku nggak membutuhkan cerita yang selalu menarik atau percakapan yang harus selalu panjang. Terkadang mengetahui bahwa kamu baik-baik saja sudah cukup membuat aku merasa tenang.\n\nAku tahu hubungan jarak jauh bukan sesuatu yang selalu mudah. Ada banyak hal yang harus kita lewati dengan cara yang berbeda. Ada waktu ketika ingin bertemu tetapi hanya bisa menyampaikan rasa kangen lewat pesan. Ada waktu ketika ingin menemani secara langsung tetapi yang bisa dilakukan hanya memberikan semangat dari kejauhan.\n\nKadang rasanya memang menyebalkan. Apalagi ketika melihat pasangan lain bisa menghabiskan waktu bersama, sedangkan kita masih harus menghitung jarak dan waktu untuk bisa bertemu.\n\nTapi aku berharap jarak ini nggak membuat kita berhenti berusaha untuk saling mengenal dan memahami. Semoga kita tetap punya keinginan untuk saling mendengarkan, saling memberikan kabar, dan saling menghargai kesibukan masing-masing.\n\nAku nggak meminta kita untuk selalu punya waktu setiap saat. Aku juga mengerti bahwa masing-masing dari kita punya kehidupan, kegiatan, tanggung jawab, dan kesibukan sendiri. Yang aku harapkan hanyalah kita tetap bisa menemukan waktu untuk satu sama lain, tanpa membuat siapa pun merasa harus mengorbankan seluruh kehidupannya.\n\nKalau ada sesuatu yang mengganggu pikiran, semoga kita bisa membicarakannya. Kalau ada kesalahpahaman, semoga kita nggak memilih untuk saling menebak. Kalau ada perbedaan pendapat, semoga kita tetap bisa menghargai satu sama lain.\n\nAku nggak ingin kita menjadi dua orang yang hanya pandai mengatakan sayang, tetapi lupa bagaimana caranya menjaga perasaan masing-masing.\n\nAku ingin kita terus belajar. Belajar memahami kekurangan, belajar menghargai perbedaan, belajar mengendalikan ego, dan belajar menjadi lebih baik dalam menjalani hubungan ini.\n\nKarena menurut aku, hubungan yang baik bukan berarti tidak pernah mengalami masalah. Tetapi tentang bagaimana dua orang tetap mau berusaha menyelesaikan sesuatu dengan cara yang baik.\n\nDan di hari ulang tahun kamu ini, aku juga ingin mengucapkan terima kasih.\n\nTerima kasih karena sudah hadir dalam kehidupan aku. Terima kasih karena sudah menjadi seseorang yang bisa aku ajak berbagi cerita. Terima kasih untuk setiap waktu yang kamu luangkan, setiap perhatian yang kamu berikan, setiap obrolan yang pernah kita lakukan, dan setiap momen kecil yang mungkin terlihat sederhana tetapi tetap aku ingat.\n\nAku mungkin nggak selalu pandai mengungkapkan apa yang aku rasakan. Kadang mungkin jawabanku biasa saja, kadang aku juga bisa salah dalam memahami sesuatu. Tapi bukan berarti aku nggak menghargai keberadaan kamu.\n\nAku menghargai kamu sebagai seseorang yang punya kehidupan, perasaan, impian, dan tujuan sendiri. Aku ingin kamu tetap punya ruang untuk berkembang, mengejar apa yang kamu inginkan, dan menikmati hal-hal yang membuat kamu bahagia.\n\nAku nggak ingin kamu merasa harus menjadi orang lain hanya untuk membuat aku senang. Tetaplah menjadi diri kamu sendiri. Dengan segala kebiasaan unik kamu, cerita random kamu, tingkah lucu kamu, dan segala hal yang membuat kamu menjadi kamu.\n\nDan kalau boleh berharap sedikit lebih banyak...\n\nAku ingin masih punya kesempatan untuk merayakan ulang tahun kamu di tahun-tahun berikutnya. Semoga nanti bukan hanya ucapan panjang yang bisa aku kirimkan melalui layar HP. Semoga ada waktu ketika aku bisa mengucapkan selamat ulang tahun secara langsung, melihat senyum kamu, memberikan sesuatu yang sudah aku siapkan, dan menghabiskan waktu bersama tanpa harus memikirkan jarak.\n\nAku ingin ada lebih banyak kenangan yang bisa kita ceritakan kembali. Lebih banyak foto bersama, lebih banyak perjalanan, lebih banyak makanan yang bisa dicoba bersama, dan lebih banyak momen sederhana yang nantinya bisa kita kenang.\n\nSemoga semua rencana baik yang pernah kita bicarakan suatu hari bisa menjadi kenyataan. Nggak perlu terburu-buru, kita jalani saja semuanya dengan baik. Satu per satu, selama kita masih punya kesempatan untuk berusaha.\n\nTerakhir, aku ingin kamu tahu bahwa kamu layak mendapatkan banyak hal baik dalam kehidupan ini. Kamu layak bahagia, layak dihargai, layak didengarkan, dan layak mendapatkan orang-orang yang tulus menyayangi kamu.\n\nJangan pernah meragukan kemampuan diri kamu hanya karena ada sesuatu yang belum berhasil. Jangan membandingkan perjalanan kamu dengan perjalanan orang lain. Dan jangan lupa bahwa sudah banyak hal yang berhasil kamu lewati sampai hari ini.\n\nAku harap suatu hari nanti kamu bisa melihat ke belakang dan tersenyum karena ternyata kamu sudah sejauh ini melangkah.\n\nSekali lagi...\n\nHAPPY BIRTHDAYYYY, MY FAVORITE HUMAN!! 🥳🤍\n\nSemoga panjang umur, sehat selalu, semakin dewasa dalam berpikir, semakin kuat dalam menghadapi kehidupan, semakin dekat dengan semua impian kamu, dan selalu dikelilingi oleh hal-hal baik.\n\nSemoga setiap doa baik yang kamu panjatkan menemukan jalannya untuk menjadi kenyataan. Semoga setiap air mata digantikan dengan kebahagiaan, setiap rasa lelah digantikan dengan hasil yang membanggakan, dan setiap langkah kamu selalu diberikan kemudahan.\n\nTerima kasih sudah lahir ke dunia ini. Terima kasih sudah menjadi diri kamu sendiri. Dan terima kasih karena sudah menjadi bagian dari cerita kehidupan aku.\n\nAku nggak tahu bagaimana kehidupan kita ke depannya akan berjalan. Tapi untuk hari ini, aku bersyukur karena bisa mengenal kamu dan menjadi salah satu orang yang ikut merayakan hari spesial kamu.\n\nJangan lupa bahagia hari ini yaaa. Nikmati hari ulang tahun kamu, terima semua doa baik, makan makanan enak, dan jangan lupa tersenyum.\n\nHappy birthday once again, my favorite person.\n\nI hope life treats you kindly, today and every day after this.\n\nMay all the beautiful things find their way to you.\n\nAnd wherever life takes us, I hope you never forget how special you are.\n\nI'M SO GLAD YOU WERE BORN.\n\nBig love for youuu. 🤍🫶🏻",
+
+        // Lima Bunga & Lima Pesan Cinta (Section 6)
+        flowers: [
+          {
+            id: 1,
+            title: "Bunga 1 — Tentang Senyummu",
+            message: "Semoga senyum manis kamu nggak pernah hilang, karena senyum itu selalu bisa bikin hariku lebih indah.",
+          },
+          {
+            id: 2,
+            title: "Bunga 2 — Tentang Kebahagiaanmu",
+            message: "Aku berharap semua hal baik selalu menemukan jalan untuk datang ke hidup kamu.",
+          },
+          {
+            id: 3,
+            title: "Bunga 3 — Tentang Mimpi Kita",
+            message: "Semoga satu per satu mimpi kamu terwujud, dan aku bisa terus ada di samping kamu untuk merayakannya.",
+          },
+          {
+            id: 4,
+            title: "Bunga 4 — Tentang Terima Kasih",
+            message: "Terima kasih sudah hadir dan menjadi bagian paling indah dari cerita hidupku.",
+          },
+          {
+            id: 5,
+            title: "Bunga 5 — Tentang Cintaku",
+            message: "Kalau aku boleh memilih lagi, aku tetap ingin bertemu, jatuh cinta, dan menjalani cerita ini sama kamu.",
+          },
+        ],
+
+        // Galeri Polaroid Kenangan (Section 7)
+        // Simpan foto asli Anda di folder assets/images/memories/
+        // Jika file belum tersedia, sistem otomatis menampilkan ilustrasi romantis yang cantik.
+        memories: [
+  {
+    "image": "assets/images/memories/foto-1.webp",
+    "themeColor": "#F8BBD0",
+    "icon": "♡"
+  },
+  {
+    "image": "assets/images/memories/foto-2.webp",
+    "themeColor": "#DCC6F5",
+    "icon": "♡"
+  },
+  {
+    "image": "assets/images/memories/foto-3.webp",
+    "themeColor": "#FFD6C9",
+    "icon": "♡"
+  },
+  {
+    "image": "assets/images/memories/foto-4.webp",
+    "themeColor": "#F48FB1",
+    "icon": "♡"
+  },
+  {
+    "image": "assets/images/memories/foto-5.webp",
+    "themeColor": "#E8D5F5",
+    "icon": "♡"
+  },
+  {
+    "image": "assets/images/memories/foto-6.webp",
+    "themeColor": "#FFE0D6",
+    "icon": "♡"
+  }
+],
+
+        // Timeline Perjalanan Cinta (Section 8)
+        // Silakan ganti tanggal placeholder dengan tanggal asli hubungan kalian
+        timeline: [
+          {
+            title: "Pertama Kali Bertemu",
+            date: "Isi Tanggal Pertemuan",
+            description: "Hari di mana cerita kita dimulai. Pertemuan sederhana yang ternyata mengubah banyak hal di hidupku.",
+            badge: "Chapter 01",
+          },
+          {
+            title: "Mulai Mengenal Satu Sama Lain",
+            date: "Isi Bulan / Tanggal",
+            description: "Dari percakapan sederhana, perlahan muncul rasa nyaman dan perasaan yang berbeda setiap kali ngobrol sama kamu.",
+            badge: "Chapter 02",
+          },
+          {
+            title: "Hari Kita Jadian",
+            date: "Isi Tanggal Jadian",
+            description: "Hari ketika kamu dan aku resmi menjadi kita. Salah satu keputusan paling membahagiakan yang pernah aku buat.",
+            badge: "Chapter 03",
+          },
+          {
+            title: "Kenangan Favorit Kita",
+            date: "Momen Spesial",
+            description: "Ada begitu banyak momen kecil bersamamu yang ternyata begitu berarti dan selalu bikin rindu.",
+            badge: "Chapter 04",
+          },
+          {
+            title: "Hari Ulang Tahunmu",
+            date: "Hari Spesialmu",
+            description: "Hari ini aku ingin kamu merasa menjadi perempuan paling bahagia dan paling dicintai di dunia.",
+            badge: "Today ♡",
+          },
+          {
+            title: "Our Future",
+            date: "Masa Depan Kita",
+            description: "Semoga masih banyak cerita indah, mimpi besar, dan ribuan hari bahagia yang bisa kita tulis bersama.",
+            badge: "Forever",
+          },
+        ],
+
+        // Daftar Lagu Love Playlist (Section 9)
+        // Taruh file MP3 Anda di assets/audio/.
+        // Jika file lokal belum dimasukkan, player memiliki fitur fallback melodi musik kotak (Music Box Synthesizer) agar tombol Play tetap dapat dinikmati!
+        playlist: [
+  {
+    "title": "Monokrom",
+    "artist": "Tulus",
+    "src": "assets/audio/lagu-1.mp3",
+    "cover": "",
+    "listen": "https://open.spotify.com/search/Monokrom%20Tulus"
+  },
+  {
+    "title": "Teman Hidup",
+    "artist": "Tulus",
+    "src": "assets/audio/lagu-2.mp3",
+    "cover": "",
+    "listen": "https://open.spotify.com/search/Teman%20Hidup%20Tulus"
+  }
+],
+
+        // 22 Pesan Romantis untuk Love Notes Jar (Section 10)
+        loveNotes: [
+          "Kamu adalah salah satu alasan favoritku untuk tersenyum setiap hari.",
+          "Aku bangga banget punya kamu dalam hidupku.",
+          "Kalau hari ini terasa berat, ingat ya kamu nggak pernah sendirian. Ada aku di sini.",
+          "Semoga hari kamu selalu dipenuhi hal-hal baik dan orang-orang yang tulus menyayangimu.",
+          "Aku suka semua hal kecil yang membuat kamu menjadi diri kamu sendiri.",
+          "Terima kasih sudah menjadi rumah paling hangat untuk banyak cerita aku.",
+          "Aku berharap kita masih punya ribuan hari indah untuk dijalani bersama.",
+          "Senyum kamu itu punya cara ajaib buat menenangkan pikiran aku.",
+          "Terima kasih sudah sabar, pengertian, dan selalu berusaha buat hubungan kita.",
+          "Jangan pernah ragu sama kemampuan kamu ya, aku selalu percaya kamu bisa meraih mimpimu.",
+          "Setiap kali dengar lagu romantis, orang pertama yang terlintas di kepalaku itu pasti kamu.",
+          "Selamat bertambah usia, perempuan hebat kesayanganku ♡",
+          "Hal paling sederhana kayak ngobrol sama kamu aja udah cukup bikin hariku lengkap.",
+          "Aku bersyukur semesta mempertemukan aku sama perempuan sebaik dan semanis kamu.",
+          "Apa pun yang terjadi nanti, mari kita hadapi pelan-pelan sama-sama ya.",
+          "Kamu berhak mendapatkan cinta yang tenang, tulus, dan penuh kepastian.",
+          "Terima kasih sudah bikin hidupku jauh lebih berwarna sejak kamu datang.",
+          "Kalau kamu lagi capek, istirahat sebentar ya sayang. Jangan terlalu keras sama diri sendiri.",
+          "Dari sekian banyak hal indah di dunia, kamu tetap jadi favorit nomor satuku.",
+          "Semoga setiap doa baik yang kamu bisikkan malam ini segera dikabulkan.",
+          "Aku jatuh cinta sama kamu, bukan cuma karena siapa kamu, tapi juga karena betapa nyamannya aku saat bersamamu.",
+          "I love you more than yesterday, and less than tomorrow ♡",
+        ],
+      };
+    </script>
+
+    <!-- ==========================================================================
+       FILE: js/script.js
+       LOGIKA INTERAKSI, ANIMASI, AUDIO, PARTIKEL & STATE PENYIMPANAN
+       ========================================================================== -->
+    <script>
+      (function () {
+        "use strict";
+
+        // ------------------------------------------------------------------------
+        // 1. SAFE STATE PERSISTENCE (Menyimpan progres PIN, Kado, & Siklus Jar)
+        // ------------------------------------------------------------------------
+        const memoryStore = {};
+        const StorageHelper = {
+          get(key, fallback) {
+            try {
+              const raw = window.localStorage.getItem(key);
+              return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+              return memoryStore[key] !== undefined ? memoryStore[key] : fallback;
+            }
+          },
+          set(key, value) {
+            try {
+              window.localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+              memoryStore[key] = value;
+            }
+          },
+          remove(key) {
+            try {
+              window.localStorage.removeItem(key);
+            } catch (e) {
+              delete memoryStore[key];
+            }
+          },
+        };
+
+        const STORAGE_KEYS = {
+          PIN_UNLOCKED: "romantic_bday_pin_unlocked_v1",
+          GIFT_OPENED: "romantic_bday_gift_opened_v1",
+          JAR_QUEUE: "romantic_bday_jar_queue_v1",
+          JAR_SEEN_COUNT: "romantic_bday_jar_seen_v1",
+        };
+
+        // ------------------------------------------------------------------------
+        // 2. PERSONAL CONTENT INJECTION
+        // ------------------------------------------------------------------------
+        function populatePersonalTexts() {
+          document.querySelectorAll(".js-girlfriend-name").forEach((el) => {
+            el.textContent = CONFIG.girlfriendName;
+          });
+          document.querySelectorAll(".js-nickname").forEach((el) => {
+            el.textContent = CONFIG.nickname;
+          });
+          document.querySelectorAll(".js-sender-name").forEach((el) => {
+            el.textContent = CONFIG.senderName;
+          });
+          const pinHintText = document.getElementById("pin-hint-text");
+          if (pinHintText) pinHintText.textContent = CONFIG.secretPin;
+        }
+
+        // ------------------------------------------------------------------------
+        // 3. CANVAS PARTICLE ENGINE (Confetti & Kelopak Bunga)
+        // ------------------------------------------------------------------------
+        const canvas = document.getElementById("celebration-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let animFrameId = null;
+
+        function resizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        function createParticle(options) {
+          const colors = options.colors || ["#F8BBD0", "#F48FB1", "#DCC6F5", "#FFD6C9", "#D8B878", "#A84F73"];
+          return {
+            x: options.x,
+            y: options.y,
+            vx: options.vx,
+            vy: options.vy,
+            size: options.size || Math.random() * 8 + 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.12,
+            gravity: options.gravity || 0.12,
+            drag: 0.99,
+            alpha: 1,
+            decay: options.decay || Math.random() * 0.008 + 0.005,
+            shape: options.shape || "confetti", // "confetti" | "petal" | "heart"
+          };
+        }
+
+        function drawParticle(p) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === "petal") {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.9, p.size * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === "heart") {
+            const s = p.size * 0.6;
+            ctx.beginPath();
+            ctx.moveTo(0, s);
+            ctx.bezierCurveTo(-s * 1.2, -s * 0.2, -s * 0.6, -s * 1.2, 0, -s * 0.4);
+            ctx.bezierCurveTo(s * 0.6, -s * 1.2, s * 1.2, -s * 0.2, 0, s);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+          ctx.restore();
+        }
+
+        function renderParticles() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.vRot;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0 || p.y > canvas.height + 40) {
+              particles.splice(i, 1);
+            } else {
+              drawParticle(p);
+            }
+          }
+          if (particles.length > 0) {
+            animFrameId = requestAnimationFrame(renderParticles);
+          } else {
+            animFrameId = null;
+          }
+        }
+
+        function startParticleLoop() {
+          if (!animFrameId && particles.length > 0) {
+            animFrameId = requestAnimationFrame(renderParticles);
+          }
+        }
+
+        // TembaK Confetti dari Dua Sudut Atas Layar (Section 4)
+        function launchTopCornersConfetti() {
+          const count = window.innerWidth < 500 ? 45 : 75;
+          for (let i = 0; i < count; i++) {
+            // Top Left Corner
+            particles.push(
+              createParticle({
+                x: 10,
+                y: 15,
+                vx: Math.random() * 8 + 2,
+                vy: Math.random() * 5 + 1,
+                gravity: 0.14,
+                shape: i % 4 === 0 ? "heart" : "confetti",
+              }),
+            );
+            // Top Right Corner
+            particles.push(
+              createParticle({
+                x: canvas.width - 10,
+                y: 15,
+                vx: -(Math.random() * 8 + 2),
+                vy: Math.random() * 5 + 1,
+                gravity: 0.14,
+                shape: i % 4 === 0 ? "heart" : "confetti",
+              }),
+            );
+          }
+          startParticleLoop();
+        }
+
+        // Ledakan Kelopak Bunga saat Kado Dibuka (Section 3)
+        function launchGiftPetalsBurst(originX, originY) {
+          const count = window.innerWidth < 500 ? 55 : 90;
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 9 + 2;
+            particles.push(
+              createParticle({
+                x: originX,
+                y: originY,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 3,
+                size: Math.random() * 10 + 7,
+                gravity: 0.08,
+                decay: 0.005,
+                shape: i % 3 === 0 ? "heart" : "petal",
+              }),
+            );
+          }
+          startParticleLoop();
+        }
+
+        // Ledakan Kecil di Sekitar Elemen (Bunga / PIN / Toples)
+        function launchMiniBurst(x, y) {
+          for (let i = 0; i < 24; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5 + 1.5;
+            particles.push(
+              createParticle({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 1.5,
+                size: Math.random() * 7 + 5,
+                gravity: 0.12,
+                decay: 0.014,
+                shape: i % 2 === 0 ? "petal" : "heart",
+              }),
+            );
+          }
+          startParticleLoop();
+        }
+
+        // ------------------------------------------------------------------------
+        // 4. INITIAL LOADING SCREEN
+        // ------------------------------------------------------------------------
+        function initLoadingScreen(onFinish) {
+          const screen = document.getElementById("loading-screen");
+          const bar = document.getElementById("loading-bar");
+          const percentText = document.getElementById("loading-percent");
+          let progress = 0;
+
+          const step = () => {
+            progress += Math.floor(Math.random() * 18) + 12;
+            if (progress >= 100) {
+              progress = 100;
+              bar.style.width = "100%";
+              percentText.textContent = "100%";
+              setTimeout(() => {
+                screen.classList.add("opacity-0", "pointer-events-none");
+                setTimeout(() => {
+                  screen.classList.add("hidden");
+                  if (typeof onFinish === "function") onFinish();
+                }, 650);
+              }, 250);
+            } else {
+              bar.style.width = progress + "%";
+              percentText.textContent = progress + "%";
+              setTimeout(step, 110);
+            }
+          };
+          setTimeout(step, 120);
+        }
+
+        // ------------------------------------------------------------------------
+        // 5. SECTION 1 — BIRTHDAY COUNTDOWN
+        // ------------------------------------------------------------------------
+        function parseBirthdayTarget(year) {
+          const { date, time = "00:00:00", timezone } = CONFIG.birthday;
+          const [, month, day] = date.split("-").map(Number);
+
+          // Asia/Jakarta selalu UTC+7 (tidak menerapkan daylight saving time).
+          // Penentuan tahun dan hari di bawah menggunakan zona waktu konfigurasi.
+          if (timezone !== "Asia/Jakarta") {
+            throw new Error("Timezone countdown saat ini hanya mendukung Asia/Jakarta.");
+          }
+          const target = new Date(`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}T${time}+07:00`);
+          if (Number.isNaN(target.getTime())) {
+            throw new Error("Tanggal atau jam ulang tahun tidak valid.");
+          }
+          return target;
+        }
+
+        function initCountdown() {
+          const elDays = document.getElementById("cd-days");
+          const elHours = document.getElementById("cd-hours");
+          const elMinutes = document.getElementById("cd-minutes");
+          const elSeconds = document.getElementById("cd-seconds");
+          const badge = document.getElementById("countdown-badge");
+          const message = document.getElementById("countdown-message");
+          const btnToPin = document.getElementById("btn-to-pin");
+          const birthdayParts = CONFIG.birthday.date.split("-").map(Number);
+          const birthdayMonthDay = `${String(birthdayParts[1]).padStart(2, "0")}-${String(birthdayParts[2]).padStart(2, "0")}`;
+          const jakartaDateFormatter = new Intl.DateTimeFormat("en-US", {
+            timeZone: CONFIG.birthday.timezone,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          });
+          let prevSec = -1;
+
+          function updateTimer() {
+            const now = new Date();
+            const parts = Object.fromEntries(
+              jakartaDateFormatter
+                .formatToParts(now)
+                .filter((part) => part.type !== "literal")
+                .map((part) => [part.type, part.value]),
+            );
+            const currentYear = Number(parts.year);
+            const todayMonthDay = `${parts.month}-${parts.day}`;
+            const birthdayThisYear = parseBirthdayTarget(currentYear);
+
+            // Perayaan berlangsung pada tanggal ulang tahun (menurut WIB),
+            // setelah jam yang ditentukan sudah tercapai.
+            const isBirthdayNow = todayMonthDay === birthdayMonthDay && now >= birthdayThisYear;
+            if (isBirthdayNow) {
+              [elDays, elHours, elMinutes, elSeconds].forEach((el) => {
+                el.textContent = "00";
+              });
+              badge.textContent = "Hari Spesialmu Telah Tiba!";
+              message.textContent = `Selamat ulang tahun, ${CONFIG.nickname}! Hari spesialmu sudah tiba, ketuk tombol di bawah untuk membuka kejutan dariku ♡`;
+              return;
+            }
+
+            // Lewat ulang tahun tahun ini? Hitung mundur ke tahun berikutnya.
+            const targetYear = now >= birthdayThisYear ? currentYear + 1 : currentYear;
+            const targetDate = parseBirthdayTarget(targetYear);
+            const diff = Math.max(0, targetDate.getTime() - now.getTime());
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff / 3600000) % 24);
+            const minutes = Math.floor((diff / 60000) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            elDays.textContent = String(days).padStart(2, "0");
+            elHours.textContent = String(hours).padStart(2, "0");
+            elMinutes.textContent = String(minutes).padStart(2, "0");
+            if (seconds !== prevSec) {
+              elSeconds.classList.add("scale-110");
+              elSeconds.textContent = String(seconds).padStart(2, "0");
+              setTimeout(() => elSeconds.classList.remove("scale-110"), 200);
+              prevSec = seconds;
+            }
+
+            badge.textContent = "Menuju Hari Spesialmu";
+            message.textContent = "Sambil menunggu detik-detik bahagiamu, kamu juga sudah bisa mengintip kejutan spesial di bawah ini ♡";
+          }
+
+          updateTimer();
+          setInterval(updateTimer, 1000);
+
+          btnToPin.addEventListener("click", () => {
+            document.getElementById("section-countdown").classList.add("hidden");
+            const pinSection = document.getElementById("section-pin");
+            pinSection.classList.remove("hidden");
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 6. SECTION 2 — SECRET PIN UNLOCK
+        // ------------------------------------------------------------------------
+        function initSecretPin() {
+          let enteredPin = "";
+          let isProcessing = false;
+          const dots = document.querySelectorAll(".pin-dot");
+          const feedback = document.getElementById("pin-feedback");
+          const pinCard = document.getElementById("pin-card");
+          const shackle = document.getElementById("padlock-shackle");
+
+          function updateDots() {
+            dots.forEach((dot, idx) => {
+              if (idx < enteredPin.length) {
+                dot.classList.add("bg-[#A84F73]", "scale-125");
+                dot.classList.remove("bg-white");
+              } else {
+                dot.classList.remove("bg-[#A84F73]", "scale-125");
+                dot.classList.add("bg-white");
+              }
+            });
+          }
+
+          function handleDigit(digit) {
+            if (isProcessing || enteredPin.length >= 4) return;
+            enteredPin += digit;
+            feedback.textContent = "";
+            updateDots();
+
+            if (enteredPin.length === 4) {
+              isProcessing = true;
+              if (enteredPin === String(CONFIG.secretPin)) {
+                // PIN Benar
+                feedback.textContent = "Yeay! PIN benar, membuka gembok hatiku... ♡";
+                shackle.setAttribute("transform", "translate(0, -4) rotate(-18 12 7)");
+                StorageHelper.set(STORAGE_KEYS.PIN_UNLOCKED, true);
+
+                const rect = pinCard.getBoundingClientRect();
+                launchMiniBurst(rect.left + rect.width / 2, rect.top + 80);
+
+                setTimeout(() => {
+                  document.getElementById("section-pin").classList.add("hidden");
+                  document.getElementById("section-gift").classList.remove("hidden");
+                  isProcessing = false;
+                }, 850);
+              } else {
+                // PIN Salah
+                feedback.textContent = `Eits, belum tepat ${CONFIG.nickname} ♡ Coba ingat kode ${CONFIG.secretPin} ya!`;
+                pinCard.classList.add("animate-pin-shake");
+                setTimeout(() => {
+                  pinCard.classList.remove("animate-pin-shake");
+                  enteredPin = "";
+                  updateDots();
+                  isProcessing = false;
+                }, 520);
+              }
+            }
+          }
+
+          document.querySelectorAll(".pin-key").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              handleDigit(btn.getAttribute("data-key"));
+            });
+          });
+
+          document.getElementById("pin-backspace").addEventListener("click", () => {
+            if (isProcessing) return;
+            enteredPin = enteredPin.slice(0, -1);
+            updateDots();
+          });
+
+          document.getElementById("pin-clear").addEventListener("click", () => {
+            if (isProcessing) return;
+            enteredPin = "";
+            feedback.textContent = "";
+            updateDots();
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 7. SECTION 3 — INTERACTIVE GIFT BOX OPENING
+        // ------------------------------------------------------------------------
+        function revealMainWebsite(skipBurst) {
+          const openingFlow = document.getElementById("opening-flow");
+          const mainContent = document.getElementById("main-content");
+          const floatingControls = document.getElementById("floating-controls");
+
+          openingFlow.classList.add("hidden");
+          mainContent.classList.remove("hidden");
+          floatingControls.classList.remove("hidden");
+          floatingControls.classList.add("flex");
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (!skipBurst) {
+            setTimeout(launchTopCornersConfetti, 250);
+          }
+          initScrollRevealObserver();
+        }
+
+        function initGiftBox() {
+          const btnGift = document.getElementById("btn-open-gift");
+          const instruction = document.getElementById("gift-instruction");
+          let isOpening = false;
+
+          btnGift.addEventListener("click", () => {
+            if (isOpening) return;
+            isOpening = true;
+
+            btnGift.classList.remove("animate-gift-idle");
+            btnGift.classList.add("animate-gift-shake");
+            instruction.textContent = "Membuka kejutan spesial buat kamu... ✨";
+
+            setTimeout(() => {
+              btnGift.classList.remove("animate-gift-shake");
+              btnGift.classList.add("gift-opened");
+
+              const rect = btnGift.getBoundingClientRect();
+              launchGiftPetalsBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+              StorageHelper.set(STORAGE_KEYS.GIFT_OPENED, true);
+
+              setTimeout(() => {
+                revealMainWebsite(false);
+                isOpening = false;
+              }, 1250);
+            }, 550);
+          });
+
+          // Tombol Ulangi Kejutan dari Awal
+          document.getElementById("btn-replay-intro").addEventListener("click", () => {
+            StorageHelper.remove(STORAGE_KEYS.PIN_UNLOCKED);
+            StorageHelper.remove(STORAGE_KEYS.GIFT_OPENED);
+
+            btnGift.classList.remove("gift-opened");
+            btnGift.classList.add("animate-gift-idle");
+            instruction.textContent = "👆 Ketuk kotak kado di atas";
+
+            document.getElementById("main-content").classList.add("hidden");
+            document.getElementById("floating-controls").classList.add("hidden");
+            document.getElementById("opening-flow").classList.remove("hidden");
+
+            document.getElementById("section-countdown").classList.remove("hidden");
+            document.getElementById("section-pin").classList.add("hidden");
+            document.getElementById("section-gift").classList.add("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 8. SECTION 4 — INTERACTIVE BIRTHDAY CAKE
+        // ------------------------------------------------------------------------
+        function initBirthdayCake() {
+          const btnCake = document.getElementById("btn-birthday-cake");
+          const flames = document.getElementById("cake-flames");
+          const smoke = document.getElementById("cake-smoke");
+          const statusBadge = document.getElementById("candle-status-badge");
+          const wishMessage = document.getElementById("cake-wish-message");
+
+          let isCandleLit = true;
+
+          btnCake.addEventListener("click", () => {
+            isCandleLit = !isCandleLit;
+            const rect = btnCake.getBoundingClientRect();
+
+            if (!isCandleLit) {
+              // Padamkan Lilin
+              flames.classList.add("hidden");
+              smoke.classList.remove("hidden");
+              smoke.classList.add("animate-smoke");
+              statusBadge.textContent = "✨ Wish Made";
+              statusBadge.className = "px-2.5 py-0.5 rounded-full bg-pink-100 text-[#A84F73] font-semibold";
+              wishMessage.textContent = `Make a wish, ${CONFIG.nickname.toLowerCase()} ♡ Semoga semua doamu terkabul!`;
+              launchMiniBurst(rect.left + rect.width / 2, rect.top + 60);
+            } else {
+              // Nyalakan Lilin Kembali
+              flames.classList.remove("hidden");
+              smoke.classList.add("hidden");
+              smoke.classList.remove("animate-smoke");
+              statusBadge.textContent = "🕯️ Lilin Menyala";
+              statusBadge.className = "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold";
+              wishMessage.textContent = "Lilinnya menyala lagi! Ketuk kapan saja untuk tiup lilin ♡";
+            }
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 9. SECTION 5 — ROMANTIC LOVE LETTER
+        // ------------------------------------------------------------------------
+        function initLoveLetter() {
+          const btnEnvelope = document.getElementById("btn-open-envelope");
+          const envelopeVisual = document.getElementById("envelope-visual");
+          const envelopeWrapper = document.getElementById("envelope-wrapper");
+          const paperContainer = document.getElementById("letter-paper-container");
+          const typewriterEl = document.getElementById("letter-typewriter");
+          const btnFinishTyping = document.getElementById("btn-finish-typing");
+
+          let typingTimer = null;
+          let charIndex = 0;
+          const fullText = CONFIG.loveLetter;
+
+          function startTyping() {
+            typewriterEl.textContent = "";
+            charIndex = 0;
+
+            function typeNext() {
+              if (charIndex < fullText.length) {
+                typewriterEl.textContent += fullText.slice(charIndex, charIndex + 24);
+                charIndex += 24;
+                typingTimer = setTimeout(typeNext, 16);
+              } else {
+                btnFinishTyping.classList.add("hidden");
+              }
+            }
+            typeNext();
+          }
+
+          btnEnvelope.addEventListener("click", () => {
+            envelopeVisual.classList.add("envelope-open");
+            setTimeout(() => {
+              envelopeWrapper.classList.add("hidden");
+              paperContainer.classList.remove("hidden");
+              startTyping();
+            }, 600);
+          });
+
+          btnFinishTyping.addEventListener("click", () => {
+            if (typingTimer) clearTimeout(typingTimer);
+            typewriterEl.textContent = fullText;
+            btnFinishTyping.classList.add("hidden");
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 10. SECTION 6 — FIVE FLOWERS, FIVE LOVE MESSAGES
+        // ------------------------------------------------------------------------
+        function initFiveFlowers() {
+          const visitedFlowers = new Set();
+          const counterEl = document.getElementById("flower-counter");
+          const noteCard = document.getElementById("flower-note-card");
+          const noteTitle = document.getElementById("flower-note-title");
+          const noteBody = document.getElementById("flower-note-body");
+          const btnCloseNote = document.getElementById("btn-close-flower-note");
+
+          function selectFlower(index, clientX, clientY) {
+            const item = CONFIG.flowers[index];
+            if (!item) return;
+
+            visitedFlowers.add(index);
+            counterEl.textContent = `${visitedFlowers.size} / ${CONFIG.flowers.length}`;
+
+            noteCard.classList.remove("hidden");
+            noteTitle.textContent = item.title;
+            noteBody.textContent = `"${item.message}"`;
+
+            // Highlight active pill
+            document.querySelectorAll(".flower-pill").forEach((pill, idx) => {
+              if (idx === index) {
+                pill.classList.add("bg-pink-100", "border-[#A84F73]");
+              } else {
+                pill.classList.remove("bg-pink-100", "border-[#A84F73]");
+              }
+            });
+
+            if (clientX && clientY) {
+              launchMiniBurst(clientX, clientY);
+            }
+          }
+
+          document.querySelectorAll("[data-flower-index]").forEach((el) => {
+            el.addEventListener("click", (e) => {
+              const idx = parseInt(el.getAttribute("data-flower-index"), 10);
+              const rect = el.getBoundingClientRect();
+              const x = e.clientX || rect.left + rect.width / 2;
+              const y = e.clientY || rect.top + rect.height / 2;
+              selectFlower(idx, x, y);
+            });
+
+            el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                const idx = parseInt(el.getAttribute("data-flower-index"), 10);
+                const rect = el.getBoundingClientRect();
+                selectFlower(idx, rect.left + rect.width / 2, rect.top + rect.height / 2);
+              }
+            });
+          });
+
+          btnCloseNote.addEventListener("click", () => {
+            noteCard.classList.add("hidden");
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 11. SECTION 7 — OUR POLAROID MEMORIES
+        // ------------------------------------------------------------------------
+        function createRomanticPlaceholderSVG(item) {
+          const bg = item.themeColor || "#F8BBD0";
+          const icon = item.icon || "💖";
+          return `
+          <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center select-none"
+               style="background: radial-gradient(circle at center, #FFF8F0 0%, ${bg} 100%);">
+            <div class="w-16 h-16 rounded-full bg-white/80 shadow-sm flex items-center justify-center text-3xl mb-2">
+              ${icon}
+            </div>
+            
+            <span class="text-[11px] text-[#7D5264] mt-1">Simpan foto di ${item.image}</span>
+          </div>
+        `;
+        }
+
+        function initPolaroids() {
+          const grid = document.getElementById("polaroid-grid");
+          const modal = document.getElementById("polaroid-modal");
+          const modalImg = document.getElementById("modal-image");
+          const modalIllust = document.getElementById("modal-illustration");
+          const modalDate = document.getElementById("modal-date");
+          const modalCaption = document.getElementById("modal-caption");
+          let activeModalIdx = 0;
+
+          const rotations = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-2", "rotate-1"];
+
+          CONFIG.memories.forEach((mem, idx) => {
+            const card = document.createElement("div");
+            card.className = `polaroid-card polaroid-perspective h-80 cursor-pointer select-none ${rotations[idx % rotations.length]} hover:rotate-0 transition-transform duration-300`;
+
+            const inner = document.createElement("div");
+            inner.className = "polaroid-inner";
+
+            // Front (Closed Scrapbook Cover)
+            const front = document.createElement("div");
+            front.className = "polaroid-face bg-gradient-to-br from-[#FFFDF9] to-[#FCE4EC] border-2 border-pink-200 shadow-lg p-5 flex flex-col items-center justify-center text-center";
+            front.innerHTML = `
+            <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2"></div>
+            <div class="w-14 h-14 rounded-full bg-pink-100 border border-pink-200 flex items-center justify-center text-2xl mb-3 shadow-inner">
+              📸
+            </div>
+            
+            
+            <span class="mt-4 px-3 py-1 rounded-full bg-white text-[11px] font-semibold text-[#A84F73] border border-pink-200 shadow-sm">
+              Ketuk untuk membuka ♡
+            </span>
+          `;
+
+            // Back (Revealed Polaroid Photo + Caption)
+            const back = document.createElement("div");
+            back.className = "polaroid-face polaroid-back bg-white border border-pink-100 shadow-xl p-3.5 flex flex-col justify-between";
+
+            const photoWrap = document.createElement("div");
+            photoWrap.className = "w-full flex-1 min-h-0 rounded-lg overflow-hidden bg-pink-50 relative flex items-center justify-center";
+
+            const img = document.createElement("img");
+            img.src = mem.image;
+            img.alt = mem.title || `Kenangan ${idx + 1}`;
+            img.loading = "lazy";
+            img.className = "w-full h-full object-contain";
+
+            const fallbackDiv = document.createElement("div");
+            fallbackDiv.className = "w-full h-full hidden";
+            fallbackDiv.innerHTML = createRomanticPlaceholderSVG(mem);
+
+            img.addEventListener("error", () => {
+              img.classList.add("hidden");
+              fallbackDiv.classList.remove("hidden");
+            });
+
+            photoWrap.appendChild(img);
+            photoWrap.appendChild(fallbackDiv);
+
+            const captionWrap = document.createElement("div");
+            captionWrap.className = "pt-2.5 pb-1 text-center";
+
+            const captionText = document.createElement("p");
+            captionText.className = "font-serif-romantic italic text-sm text-[#4A2535] line-clamp-2";
+            captionText.textContent = "";
+
+            const zoomHint = document.createElement("span");
+            zoomHint.className = "inline-block text-[10px] font-semibold text-[#A84F73] mt-1";
+            zoomHint.textContent = "🔍 Ketuk lagi untuk perbesar";
+
+            
+            captionWrap.appendChild(zoomHint);
+
+            back.appendChild(photoWrap);
+            back.appendChild(captionWrap);
+
+            inner.appendChild(front);
+            inner.appendChild(back);
+            card.appendChild(inner);
+
+            card.addEventListener("click", () => {
+              if (!card.classList.contains("is-flipped")) {
+                card.classList.add("is-flipped");
+              } else {
+                openModal(idx);
+              }
+            });
+
+            grid.appendChild(card);
+          });
+
+          function openModal(idx) {
+            activeModalIdx = idx;
+            const mem = CONFIG.memories[idx];
+            if (!mem) return;
+
+            modalDate.textContent = "";
+            modalCaption.textContent = "";
+
+            modalImg.classList.remove("hidden");
+            modalIllust.classList.add("hidden");
+            modalImg.src = mem.image;
+
+            modalImg.onerror = () => {
+              modalImg.classList.add("hidden");
+              modalIllust.classList.remove("hidden");
+              modalIllust.innerHTML = createRomanticPlaceholderSVG(mem);
+            };
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+          }
+
+          function closeModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+          }
+
+          document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+          });
+
+          document.getElementById("btn-modal-prev").addEventListener("click", () => {
+            activeModalIdx = (activeModalIdx - 1 + CONFIG.memories.length) % CONFIG.memories.length;
+            openModal(activeModalIdx);
+          });
+
+          document.getElementById("btn-modal-next").addEventListener("click", () => {
+            activeModalIdx = (activeModalIdx + 1) % CONFIG.memories.length;
+            openModal(activeModalIdx);
+          });
+
+          window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+              closeModal();
+            }
+          });
+
+          document.getElementById("btn-flip-all-polaroids").addEventListener("click", () => {
+            document.querySelectorAll(".polaroid-card").forEach((c, i) => {
+              setTimeout(() => c.classList.add("is-flipped"), i * 110);
+            });
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 12. SECTION 8 — OUR LOVE STORY TIMELINE
+        // ------------------------------------------------------------------------
+        function initTimeline() {
+          const container = document.getElementById("timeline-container");
+          const progressLine = document.getElementById("timeline-progress-line");
+
+          CONFIG.timeline.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "relative reveal-item";
+
+            const marker = document.createElement("div");
+            marker.className = "absolute -left-[29px] sm:-left-[35px] top-1.5 w-6 h-6 rounded-full bg-[#FFF8F0] border-2 border-[#A84F73] shadow flex items-center justify-center text-xs text-[#A84F73]";
+            marker.textContent = "♡";
+
+            const card = document.createElement("div");
+            card.className = "romantic-card rounded-2xl p-5 hover:shadow-md transition";
+
+            const header = document.createElement("div");
+            header.className = "flex flex-wrap items-center justify-between gap-2 mb-1.5";
+
+            const badge = document.createElement("span");
+            badge.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pink-100 text-[#A84F73]";
+            badge.textContent = item.badge || "Milestone";
+
+            const dateSpan = document.createElement("span");
+            dateSpan.className = "text-xs font-medium text-[#7D5264]";
+            dateSpan.textContent = item.date;
+
+            header.appendChild(badge);
+            header.appendChild(dateSpan);
+
+            const title = document.createElement("h3");
+            title.className = "font-serif-romantic font-bold text-xl text-[#4A2535] mb-1";
+            title.textContent = item.title;
+
+            const desc = document.createElement("p");
+            desc.className = "text-sm text-[#7D5264] leading-relaxed";
+            desc.textContent = item.description;
+
+            card.appendChild(header);
+            card.appendChild(title);
+            card.appendChild(desc);
+
+            row.appendChild(marker);
+            row.appendChild(card);
+            container.appendChild(row);
+          });
+
+          window.addEventListener(
+            "scroll",
+            () => {
+              const section = document.getElementById("section-timeline");
+              if (!section) return;
+              const rect = section.getBoundingClientRect();
+              const winH = window.innerHeight;
+              if (rect.top < winH && rect.bottom > 0) {
+                const pct = Math.min(100, Math.max(15, ((winH - rect.top) / (rect.height + winH * 0.4)) * 100));
+                progressLine.style.height = `${pct}%`;
+              }
+            },
+            { passive: true },
+          );
+        }
+
+        // ------------------------------------------------------------------------
+        // 13. SECTION 9 — OUR LOVE PLAYLIST (HTML5 Audio + Built-in Music Box Fallback)
+        // ------------------------------------------------------------------------
+        function initMusicPlayer() {
+          const audio = document.getElementById("html5-audio");
+          const playerCard = document.getElementById("player-card");
+          const albumDisc = document.getElementById("album-disc");
+          const titleEl = document.getElementById("player-title");
+          const artistEl = document.getElementById("player-artist");
+          const noteEl = document.getElementById("player-note");
+          const badgeEl = document.getElementById("audio-source-badge");
+          const seekInput = document.getElementById("player-seek");
+          const curTimeEl = document.getElementById("player-current-time");
+          const durTimeEl = document.getElementById("player-duration");
+          const btnPlay = document.getElementById("btn-play-toggle");
+          const btnPrev = document.getElementById("btn-prev-track");
+          const btnNext = document.getElementById("btn-next-track");
+          const btnMute = document.getElementById("btn-mute-toggle");
+          const btnQuickMute = document.getElementById("btn-quick-mute");
+          const quickMuteIcon = document.getElementById("quick-mute-icon");
+          const volInput = document.getElementById("player-volume");
+          const playlistContainer = document.getElementById("playlist-items");
+
+          let currentIndex = 0;
+          let isPlaying = false;
+          let isUsingSynthFallback = false;
+          let isMuted = false;
+
+          // Web Audio API Music Box Synth Fallback (Jika file MP3 lokal belum diisi)
+          let audioCtx = null;
+          let synthInterval = null;
+          let synthElapsed = 0;
+          const SYNTH_DURATION = 36; // 36 detik per lagu sintetis
+
+          function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, "0")}`;
+          }
+
+          function playSynthNote(freq) {
+            if (isMuted) return;
+            try {
+              if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+              }
+              if (audioCtx.state === "suspended") audioCtx.resume();
+
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+              const vol = parseFloat(volInput.value) || 0.7;
+              gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(vol * 0.18, audioCtx.currentTime + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + 0.68);
+            } catch (e) {
+              // Ignore audio context restriction errors
+            }
+          }
+
+          function startSynthPlayback() {
+            stopSynthPlayback();
+            isUsingSynthFallback = true;
+            isPlaying = true;
+            updatePlayingUI();
+
+            const track = CONFIG.playlist[currentIndex];
+            const melody = track.synthMelody || [261.63, 329.63, 392.0, 523.25];
+            let noteIdx = 0;
+            durTimeEl.textContent = formatTime(SYNTH_DURATION);
+
+            synthInterval = setInterval(() => {
+              if (!isPlaying) return;
+              playSynthNote(melody[noteIdx % melody.length]);
+              noteIdx++;
+              synthElapsed += 0.75;
+              curTimeEl.textContent = formatTime(synthElapsed);
+              seekInput.value = Math.min(100, (synthElapsed / SYNTH_DURATION) * 100);
+
+              if (synthElapsed >= SYNTH_DURATION) {
+                synthElapsed = 0;
+                nextTrack();
+              }
+            }, 750);
+          }
+
+          function stopSynthPlayback() {
+            if (synthInterval) {
+              clearInterval(synthInterval);
+              synthInterval = null;
+            }
+          }
+
+          function updatePlayingUI() {
+            btnPlay.textContent = isPlaying ? "⏸" : "▶";
+            if (isPlaying) {
+              playerCard.classList.add("is-playing");
+              albumDisc.classList.add("playing");
+            } else {
+              playerCard.classList.remove("is-playing");
+              albumDisc.classList.remove("playing");
+            }
+
+            document.querySelectorAll(".playlist-row").forEach((row, idx) => {
+              if (idx === currentIndex) {
+                row.classList.add("bg-pink-100/90", "border-[#A84F73]");
+              } else {
+                row.classList.remove("bg-pink-100/90", "border-[#A84F73]");
+              }
+            });
+          }
+
+          function loadTrack(index, autoPlay) {
+            stopSynthPlayback();
+            audio.pause();
+            currentIndex = index;
+            synthElapsed = 0;
+            isUsingSynthFallback = false;
+
+            const track = CONFIG.playlist[currentIndex];
+            titleEl.textContent = track.title;
+            artistEl.textContent = track.artist;
+            document.getElementById("player-listen-link").href = track.listen;
+            seekInput.value = 0;
+            curTimeEl.textContent = "0:00";
+            durTimeEl.textContent = "0:00";
+
+            audio.src = track.src;
+            badgeEl.textContent = "Audio lokal / Spotify";
+            noteEl.textContent = "Putar MP3 lokal atau dengarkan di Spotify.";
+
+            if (autoPlay) {
+              const playPromise = audio.play();
+              if (playPromise !== undefined) {
+                playPromise
+                  .then(() => {
+                    isPlaying = true;
+                    badgeEl.textContent = "MP3 Lokal Aktif";
+                    noteEl.textContent = "✨ Memutar file musik kesukaanmu";
+                    updatePlayingUI();
+                  })
+                  .catch(() => {
+                    // File lokal belum tersedia -> Gunakan Music Box Romantis otomatis
+                    badgeEl.textContent = "MP3 belum tersedia";
+                    noteEl.textContent = "Dengarkan melalui tautan Spotify atau tambahkan MP3 lokal.";
+                    isPlaying = false; updatePlayingUI();
+                  });
+              }
+            } else {
+              isPlaying = false;
+              updatePlayingUI();
+            }
+          }
+
+          function togglePlay() {
+            if (isPlaying) {
+              isPlaying = false;
+              audio.pause();
+              stopSynthPlayback();
+              updatePlayingUI();
+            } else {
+              if (isUsingSynthFallback) {
+                startSynthPlayback();
+              } else {
+                const p = audio.play();
+                if (p !== undefined) {
+                  p.then(() => {
+                    isPlaying = true;
+                    badgeEl.textContent = "MP3 Lokal Aktif";
+                    updatePlayingUI();
+                  }).catch(() => {
+                    const track = CONFIG.playlist[currentIndex];
+                    badgeEl.textContent = "MP3 belum tersedia";
+                    noteEl.textContent = "Dengarkan melalui tautan Spotify atau tambahkan MP3 lokal.";
+                    isPlaying = false; updatePlayingUI();
+                  });
+                }
+              }
+            }
+          }
+
+          function nextTrack() {
+            const nextIdx = (currentIndex + 1) % CONFIG.playlist.length;
+            loadTrack(nextIdx, true);
+          }
+
+          function prevTrack() {
+            const prevIdx = (currentIndex - 1 + CONFIG.playlist.length) % CONFIG.playlist.length;
+            loadTrack(prevIdx, true);
+          }
+
+          // Render daftar playlist
+          CONFIG.playlist.forEach((track, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "playlist-row w-full text-left px-3.5 py-2.5 rounded-xl bg-white/80 hover:bg-pink-50 border border-pink-100 flex items-center justify-between transition";
+
+            const left = document.createElement("div");
+            left.className = "min-w-0 pr-2";
+
+            const t = document.createElement("p");
+            t.className = "text-xs font-semibold text-[#4A2535] truncate";
+            t.textContent = `${idx + 1}. ${track.title}`;
+
+            const a = document.createElement("p");
+            a.className = "text-[11px] text-[#7D5264] truncate";
+            a.textContent = track.artist;
+
+            left.appendChild(t);
+            left.appendChild(a);
+
+            const icon = document.createElement("span");
+            icon.className = "text-xs text-[#A84F73] font-semibold";
+            icon.textContent = "Putar ▶";
+
+            btn.appendChild(left);
+            btn.appendChild(icon);
+
+            btn.addEventListener("click", () => {
+              loadTrack(idx, true);
+            });
+
+            playlistContainer.appendChild(btn);
+          });
+
+          // HTML5 Audio Events
+          audio.addEventListener("loadedmetadata", () => {
+            durTimeEl.textContent = formatTime(audio.duration);
+            badgeEl.textContent = "MP3 Siap Diputar";
+          });
+
+          audio.addEventListener("timeupdate", () => {
+            if (!isUsingSynthFallback && audio.duration) {
+              curTimeEl.textContent = formatTime(audio.currentTime);
+              seekInput.value = (audio.currentTime / audio.duration) * 100;
+            }
+          });
+
+          audio.addEventListener("ended", nextTrack);
+
+          seekInput.addEventListener("input", () => {
+            const pct = parseFloat(seekInput.value) || 0;
+            if (isUsingSynthFallback) {
+              synthElapsed = (pct / 100) * SYNTH_DURATION;
+              curTimeEl.textContent = formatTime(synthElapsed);
+            } else if (audio.duration) {
+              audio.currentTime = (pct / 100) * audio.duration;
+            }
+          });
+
+          volInput.addEventListener("input", () => {
+            const v = parseFloat(volInput.value);
+            audio.volume = v;
+            isMuted = v === 0;
+            btnMute.textContent = isMuted ? "🔇" : "🔊";
+            quickMuteIcon.textContent = isMuted ? "🔇" : "🎵";
+          });
+
+          function toggleMuteAll() {
+            isMuted = !isMuted;
+            audio.muted = isMuted;
+            btnMute.textContent = isMuted ? "🔇" : "🔊";
+            quickMuteIcon.textContent = isMuted ? "🔇" : "🎵";
+          }
+
+          btnPlay.addEventListener("click", togglePlay);
+          btnNext.addEventListener("click", nextTrack);
+          btnPrev.addEventListener("click", prevTrack);
+          btnMute.addEventListener("click", toggleMuteAll);
+          btnQuickMute.addEventListener("click", () => {
+            if (!isPlaying) {
+              togglePlay();
+            } else {
+              toggleMuteAll();
+            }
+          });
+
+          loadTrack(0, false);
+        }
+
+        // ------------------------------------------------------------------------
+        // 14. SECTION 10 — LOVE NOTES JAR (Fisher-Yates Non-Repeating Cycle)
+        // ------------------------------------------------------------------------
+        function initLoveNotesJar() {
+          const btnJar = document.getElementById("btn-love-jar");
+          const btnAnother = document.getElementById("btn-another-note");
+          const jarSvg = document.getElementById("jar-svg");
+          const noteText = document.getElementById("jar-note-text");
+          const counterEl = document.getElementById("jar-counter");
+
+          const totalNotes = CONFIG.loveNotes.length;
+
+          function createShuffledIndices() {
+            const arr = Array.from({ length: totalNotes }, (_, i) => i);
+            for (let i = arr.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+          }
+
+          let queue = StorageHelper.get(STORAGE_KEYS.JAR_QUEUE, []);
+          let seenCount = StorageHelper.get(STORAGE_KEYS.JAR_SEEN_COUNT, 0);
+
+          if (!Array.isArray(queue) || queue.length === 0) {
+            queue = createShuffledIndices();
+            seenCount = 0;
+            StorageHelper.set(STORAGE_KEYS.JAR_QUEUE, queue);
+            StorageHelper.set(STORAGE_KEYS.JAR_SEEN_COUNT, seenCount);
+          }
+
+          counterEl.textContent = `${seenCount} / ${totalNotes}`;
+
+          function drawRandomNote() {
+            jarSvg.classList.add("animate-gift-shake");
+            setTimeout(() => jarSvg.classList.remove("animate-gift-shake"), 520);
+
+            if (queue.length === 0) {
+              queue = createShuffledIndices();
+              seenCount = 0;
+            }
+
+            const nextIdx = queue.pop();
+            seenCount = Math.min(totalNotes, seenCount + 1);
+
+            StorageHelper.set(STORAGE_KEYS.JAR_QUEUE, queue);
+            StorageHelper.set(STORAGE_KEYS.JAR_SEEN_COUNT, seenCount);
+
+            const chosenMessage = CONFIG.loveNotes[nextIdx] || CONFIG.loveNotes[0];
+            noteText.classList.add("opacity-0", "scale-95");
+
+            setTimeout(() => {
+              noteText.textContent = `"${chosenMessage}"`;
+              counterEl.textContent = `${seenCount} / ${totalNotes}`;
+              noteText.classList.remove("opacity-0", "scale-95");
+            }, 180);
+
+            const rect = btnJar.getBoundingClientRect();
+            launchMiniBurst(rect.left + rect.width / 2, rect.top + 80);
+          }
+
+          btnJar.addEventListener("click", drawRandomNote);
+          btnAnother.addEventListener("click", drawRandomNote);
+        }
+
+        // ------------------------------------------------------------------------
+        // 15. SCROLL REVEAL & NAVIGATION
+        // ------------------------------------------------------------------------
+        function initScrollRevealObserver() {
+          const items = document.querySelectorAll(".reveal-item");
+          if (!("IntersectionObserver" in window)) {
+            items.forEach((el) => el.classList.add("is-visible"));
+            return;
+          }
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 },
+          );
+
+          items.forEach((el) => observer.observe(el));
+        }
+
+        function initBackToTop() {
+          document.getElementById("btn-back-to-top").addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        // ------------------------------------------------------------------------
+        // 16. INITIALIZE APPLICATION
+        // ------------------------------------------------------------------------
+        window.addEventListener("DOMContentLoaded", () => {
+          populatePersonalTexts();
+          initCountdown();
+          initSecretPin();
+          initGiftBox();
+          initBirthdayCake();
+          initLoveLetter();
+          initFiveFlowers();
+          initPolaroids();
+          initTimeline();
+          initMusicPlayer();
+          initLoveNotesJar();
+          initBackToTop();
+
+          initLoadingScreen(() => {
+            // Jika pengunjung sebelumnya sudah membuka kado, langsung tampilkan halaman utama
+            const alreadyOpened = StorageHelper.get(STORAGE_KEYS.GIFT_OPENED, false);
+            if (alreadyOpened) {
+              revealMainWebsite(false);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
